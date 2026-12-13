@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>Red conceptual integradora · Seguridad Informática</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="red-conceptual-integradora-seguridad-informática">Red conceptual integradora · Seguridad Informática</h1>
+<p>Dec 13, 2026 · @Nahuel</p>
+<h2 id="cómo-leer-esta-red">Cómo leer esta red</h2>
+<p>Toda la materia cuelga de una sola cadena: <strong>un activo con valor tiene vulnerabilidades, una amenaza las explota, el riesgo se gestiona con una política, y la política se cumple con controles que se verifican y, cuando fallan, se investigan ante la ley</strong>. Cada unidad aporta un eslabón de esa cadena, y una pregunta integradora casi siempre pide recorrer dos o tres eslabones seguidos.</p>
+<table><thead><tr><th>Bloque del material</th><th>Archivos</th><th>Eslabón que aporta</th></tr></thead><tbody><tr><td>Fundamentos y políticas</td><td>Clases 1</td><td>Qué proteger, quién decide y cómo reaccionar ante un incidente</td></tr><tr><td>Criptografía simétrica (Unidad 2)</td><td>Clave Simétrica</td><td>Confidencialidad y el problema de distribuir claves</td></tr><tr><td>Criptografía asimétrica, hash y firma</td><td>Clase Claves asimétricas, documento completo, Complementos</td><td>Integridad, autenticidad, no repudio, intercambio de claves</td></tr><tr><td>Biometría</td><td>Biometria.pptx, Complementario, Actividad</td><td>Autenticación por lo que uno es o hace, y su tasa de error</td></tr><tr><td>Dispositivos (Unidad 6)</td><td>Seguridad #6, Router Cisco, ACL estándar y extendidas, 3comip</td><td>Control de acceso en la red: filtrado, ACL, subredes</td></tr><tr><td>Análisis de tráfico</td><td>Wireshark</td><td>Ataques a la LAN, su detección y su mitigación</td></tr><tr><td>Hacking ético (Unidad 7) y delitos</td><td>Hacking Etico, Delitos Informaticos</td><td>Verificación ofensiva autorizada y perfil del atacante</td></tr><tr><td>Informática forense</td><td>Análisis forense (UOC), Delitos Informaticos</td><td>Respuesta, evidencia y marco legal</td></tr></tbody></table>
+<p>Los números de unidad que no figuran en los archivos están inferidos del orden del material.</p>
+<h2 id="mapa-de-relaciones">Mapa de relaciones</h2>
+<p>El mapa tiene un núcleo de riesgo y cinco ramas de control que salen de la política. Leé cada línea como una oración: sujeto, verbo, objeto. Las flechas que saltan de rama a rama son las que dan pie a preguntas integradoras.</p>
+<h3 id="núcleo-activo-riesgo-y-política">Núcleo: activo, riesgo y política</h3>
+<pre><code>[Activo] --tiene--&gt; [Valor] --obliga a preservar--&gt; [Confidencialidad, Integridad, Disponibilidad]
+[CIA] --se amplía con--&gt; [Autenticidad, No repudio, Auditabilidad, Legalidad, Confiabilidad, Protección a la duplicación]
+[Activo] --presenta--&gt; [Vulnerabilidad = debilidad] --es explotada por--&gt; [Amenaza = peligro potencial]
+[Amenaza] --se materializa en--&gt; [Ataque] --produce--&gt; [Incidente / Violación de seguridad]
+[Vulnerabilidad + Amenaza] --determinan--&gt; [Riesgo] --lo calcula--&gt; [Grupo de riesgos, framework OCTAVE]
+[Riesgo] --se gestiona con--&gt; [Política de seguridad] --la propone--&gt; [Comité de seguridad] --la ejecuta--&gt; [Responsable de seguridad]
+[Política] --aplica el principio de--&gt; [Necesidad de saber]
+[Política] --se sostiene con--&gt; [Educación continua (educar, no entrenar) + auditorías periódicas]
+[Política] --se implementa con--&gt; [Controles criptográficos | de identidad | de red | de verificación | de respuesta]
+[Violación] --puede ser--&gt; [por negligencia | por accidente | por ignorancia | deliberada]</code></pre>
+<h3 id="rama-criptográfica-confidencialidad-integridad-y-no-repudio">Rama criptográfica: confidencialidad, integridad y no repudio</h3>
+<pre><code>[Confidencialidad] --se logra con--&gt; [Cifrado simétrico: DES, 3DES, AES; en bloque o de flujo]
+[Cifrado clásico: César, monoalfabético, Vigenère, Beaufort, Playfair, transposición] --cae ante--&gt; [Criptoanálisis y fuerza bruta]
+[One-time pad] --es--&gt; [Incondicionalmente seguro pero poco práctico]
+[Resto de los cifrados] --son--&gt; [Computacionalmente seguros: romperlos cuesta más de lo que vale el secreto]
+[Cifrado simétrico] --sufre--&gt; [Problema de distribución: n(n-1)/2 claves, 100 personas = 4950 claves]
+[Distribución] --se resuelve con--&gt; [KDC + nonce] o [Diffie-Hellman]
+[Diffie-Hellman, RSA, ElGamal, DSA, ECC] --se apoyan en--&gt; [Funciones de una vía: factorización y logaritmo discreto]
+[Cifrar con la pública del receptor] --da--&gt; [Confidencialidad]
+[Cifrar con la privada del emisor] --da--&gt; [Autenticación y no repudio, sin confidencialidad]
+[Integridad] --se verifica con--&gt; [Hash: MD5, SHA] --cifrado con la privada--&gt; [Firma digital]
+[Firma digital] --garantiza--&gt; [Integridad + Autenticidad del remitente + No repudio]
+[Clave pública] --se ata a su dueño con--&gt; [Certificado digital emitido por una autoridad]
+[SSH] --combina--&gt; [DH para la sesión + clave pública para autenticar + cifrado simétrico + huella de integridad]
+[Cifrado de tráfico] --aún deja ver--&gt; [Metadatos: quién, cuándo, cuánto] --se protege con--&gt; [Relleno con texto aleatorio]
+[Cifrado de enlace] --se complementa con--&gt; [Cifrado extremo a extremo]
+[Esteganografía] --oculta--&gt; [La existencia del mensaje, no su contenido]</code></pre>
+<h3 id="rama-de-identidad-autenticación-y-biometría">Rama de identidad: autenticación y biometría</h3>
+<pre><code>[Autenticación] --se basa en--&gt; [Algo que sabe: password | Algo que tiene: tarjeta | Algo que es: biometría]
+[Password] --es atacada con--&gt; [Diccionario, ingeniería social, dumpster diving] --se defiende con--&gt; [Política de contraseñas]
+[Biometría] --exige--&gt; [Universalidad, singularidad, estabilidad, cuantificabilidad, aceptabilidad]
+[Biometría] --se divide en--&gt; [Estática: huella, cara, mano, iris, retina] y [Dinámica: firma, voz, tecleo]
+[Sistema biométrico] --tiene módulos de--&gt; [Inscripción + Base de datos + Reconocimiento]
+[Reconocimiento] --se evalúa con--&gt; [Matriz de confusión: VP, FP, FN, VN] --define--&gt; [FAR = falsa aceptación | FRR = falso rechazo]
+[FAR y FRR] --se cruzan en--&gt; [EER, la tasa de error igual]
+[FAR alta] --rompe--&gt; [Confidencialidad: entra un impostor]
+[FRR alta] --rompe--&gt; [Disponibilidad: el usuario legítimo queda afuera]</code></pre>
+<h3 id="rama-de-red-dispositivos-acl-y-ataques-a-la-lan">Rama de red: dispositivos, ACL y ataques a la LAN</h3>
+<pre><code>[Más puntos de acceso] --aumentan--&gt; [Riesgo]
+[Router de selección] --filtra por--&gt; [Protocolo, IP origen, IP destino, puertos, bit ACK]
+[Reglas de filtrado] --se evalúan--&gt; [En orden; la primera coincidencia decide]
+[Regla por defecto] --establece--&gt; [Lo que no está expresamente permitido está prohibido]
+[ACL estándar 1-99] --filtra solo por--&gt; [IP origen + máscara comodín]
+[ACL extendida 100-199] --filtra por--&gt; [Protocolo + origen + destino + operador de puerto: eq, lt, gt, neq]
+[TCP full duplex] --obliga a--&gt; [Permitir el regreso con ACK=1]
+[Router] --se endurece con--&gt; [enable secret, servicios mínimos, SNMP restringido, logging, anti-spoofing, sin broadcasts dirigidos]
+[VLSM y subredes] --permiten--&gt; [Segmentar la red] --habilita--&gt; [ACL por segmento y contención de incidentes]
+[LAN] --sufre--&gt; [ARP spoof (MITM), port flooding, DHCP spoof, VLAN hopping, DDoS, malware]
+[Ataques LAN] --se observan con--&gt; [Wireshark + hub, port mirroring o ARP spoof controlado]
+[Ataques LAN] --se detectan con--&gt; [IDS Snort, Arpwatch, Expert Infos]
+[Ataques LAN] --se mitigan con--&gt; [Port security, DHCP snooping, Dynamic ARP Inspection, DTP desactivado, Private VLAN, SYN cookies]</code></pre>
+<h3 id="rama-de-verificación-hacking-ético">Rama de verificación: hacking ético</h3>
+<pre><code>[Atacante] --se vale de--&gt; [Errores de aplicación: SQL injection, XSS, buffer overflow | Errores humanos | Vulnerabilidades del sistema]
+[Errores humanos] --son--&gt; [El mayor riesgo] --explotados con--&gt; [Ingeniería social: curiosidad, cortesía, credulidad, codicia, timidez]
+[Malware] --incluye--&gt; [Virus, troyano, ransomware, spyware, adware, rootkit]
+[IoT inseguro] --se convierte en--&gt; [Botnet] --lanza--&gt; [DDoS]
+[Hacking ético] --usa--&gt; [Herramientas del atacante sobre sistemas propios, con autorización] --entrega--&gt; [Informe + corrección]
+[Hacking ético] --se diferencia de--&gt; [Auditoría: valida controles y procedimientos]
+[Test de intrusión] --se hace en--&gt; [Black box | Gray box | White box]
+[Hacker ético] --consulta--&gt; [NVD, Exploit-DB, CAPEC, OWASP]</code></pre>
+<h3 id="rama-de-respuesta-incidente-forense-y-ley">Rama de respuesta: incidente, forense y ley</h3>
+<pre><code>[Incidente] --se responde con--&gt; [Proteja y continúe] o [Persiga y demande]
+[Persiga y demande] --exige--&gt; [Informática forense: identificar, preservar, analizar, presentar]
+[Preservar] --usa--&gt; [Imagen bit a bit con dd + hash MD5 o SHA] --sostiene--&gt; [Cadena de custodia]
+[Adquisición] --empieza por--&gt; [Datos volátiles: memoria, conexiones, fecha y hora del sistema]
+[Análisis] --reconstruye--&gt; [Línea de tiempo, rootkits, sniffers, IPs involucradas]
+[Informe] --se divide en--&gt; [Ejecutivo | Técnico] --debe ser--&gt; [Objetivo y repetible]
+[Delito informático] --choca con--&gt; [Jurisdicción: atacante en A, recursos en B, víctima en C]
+[Origen del ataque] --se oculta con--&gt; [IP falsa, botnet, Tor]
+[Evidencia] --vale si respeta--&gt; [Marco legal: LEC, derechos fundamentales, LOPD, LSSI, conservación de datos, Código Penal]</code></pre>
+<h2 id="matriz-de-cruces-clave">Matriz de cruces clave</h2>
+<p>Estos diez cruces unen unidades distintas y son los que más rinden en una pregunta integradora. Cada uno tiene la relación en una oración y un ejemplo listo para decir en voz alta.</p>
+<table><thead><tr><th>#</th><th>Cruce</th><th>Cómo se conectan</th><th>Ejemplo para el oral</th></tr></thead><tbody><tr><td>1</td><td>Tríada CIA y conceptos ampliados (Fundamentos) ↔ Hash y firma digital (Asimétrica)</td><td>El hash materializa la integridad; al cifrarlo con la clave privada se agregan la autenticidad y el no repudio que la Clase 1 define como conceptos adicionales.</td><td>Un contrato PDF firmado: si cambia un solo byte, el hash recalculado no coincide con el descifrado con la pública del firmante, y el firmante no puede negar haberlo enviado.</td></tr><tr><td>2</td><td>Distribución de claves (Simétrica) ↔ Diffie-Hellman y RSA (Asimétrica)</td><td>El simétrico necesita n(n-1)/2 claves y un canal seguro; la asimétrica nace para resolverlo sin canal previo. En la práctica se combinan: asimétrica para acordar, simétrica para cifrar volumen.</td><td>SSH acuerda la clave de sesión con DH y después cifra con un algoritmo simétrico. Con p = 53, α = 2, a = 29 y b = 19 ambos llegan a 21 sin haberlo transmitido.</td></tr><tr><td>3</td><td>Autenticación por lo que uno es (Biometría) ↔ CIA y política (Fundamentos)</td><td>FAR y FRR son dos caras de la misma perilla: bajar la FAR protege la confidencialidad, pero sube la FRR y castiga la disponibilidad. La política decide dónde poner el umbral según el valor del activo.</td><td>En un datacenter se acepta una FRR alta para tener FAR casi nula; en el desbloqueo de un celular se prefiere lo inverso.</td></tr><tr><td>4</td><td>Matriz de confusión (Biometría) ↔ IDS y análisis de tráfico (Wireshark, Snort)</td><td>Un IDS es un clasificador como un lector de huellas: un falso positivo es una alerta sobre tráfico legítimo y un falso negativo es un ataque que pasa. El desequilibrio de clases engaña la precisión.</td><td>Si el 99 % del tráfico es legítimo, un Snort que nunca alerta tiene 99 % de precisión y no sirve para nada, igual que el filtro que marca todo como spam.</td></tr><tr><td>5</td><td>Necesidad de saber (Fundamentos) ↔ ACL extendidas y routers de selección (Dispositivos)</td><td>El principio de política se traduce en una regla técnica: lo que no está expresamente permitido está prohibido. La ACL extendida es la forma de expresar quién necesita qué servicio.</td><td>Solo la subred de Contabilidad llega al puerto del servidor contable; el resto cae en el deny implícito al final de la lista. VLSM permite que esa subred exista.</td></tr><tr><td>6</td><td>Ataques por falsas IP y secuestro de sesión (Fundamentos) ↔ Anti-spoofing del router y ataques LAN (Dispositivos, Wireshark)</td><td>El mismo concepto de suplantación aparece en capa 3 (IP falsa) y en capa 2 (ARP spoof, DHCP spoof). Cada capa tiene su control.</td><td>Una ACL de entrada descarta paquetes que llegan de Internet con origen de la red interna; en el switch, Dynamic ARP Inspection y DHCP snooping cortan el MITM.</td></tr><tr><td>7</td><td>Telnet y administración remota del router (Dispositivos) ↔ Cifrado y SSH (Asimétrica) ↔ Wireshark</td><td>Lo que viaja en claro se lee con un sniffer; el cifrado es el control que lo impide.</td><td>Con Follow TCP Stream se ve la contraseña de una sesión Telnet al router; con SSH solo se ve tráfico cifrado.</td></tr><tr><td>8</td><td>Función hash (Asimétrica) ↔ Preservación de evidencia (Forense)</td><td>La imagen bit a bit con dd se acompaña de su hash MD5 o SHA; si el hash coincide al presentarla, se prueba que nadie la alteró y la cadena de custodia se sostiene.</td><td>El perito calcula el MD5 del disco al secuestrarlo y otra vez en el juicio; si difieren, la defensa impugna la prueba.</td></tr><tr><td>9</td><td>Proteja y continúe o persiga y demande (Fundamentos) ↔ Informática forense y delitos</td><td>La decisión inicial ante el incidente define si se preserva evidencia. Si se va a demandar, cada paso debe ser repetible, auditable y legal.</td><td>Ante un rootkit, apagar y reinstalar restablece el servicio pero destruye los datos volátiles; si se quiere demandar, primero se adquieren memoria y disco.</td></tr><tr><td>10</td><td>Hacking ético (Unidad 7) ↔ Análisis de riesgo y política (Fundamentos)</td><td>El pentest mide vulnerabilidades reales para recalcular el riesgo; sus hallazgos vuelven como controles y cambios de política. Se diferencia de la auditoría, que solo valida que los controles existan.</td><td>Un test gray box encuentra SQL injection en el portal; el informe lleva a validar entradas y a una política de desarrollo seguro, y OWASP sirve de referencia.</td></tr></tbody></table>
+<h2 id="código-mermaid">Código Mermaid</h2>
+<p>El código está validado: renderiza como flowchart sin errores en el validador de Mermaid Chart. Pegalo tal cual en Notion (bloque de código, lenguaje Mermaid), en Obsidian o en mermaid.live. Las flechas punteadas marcan cruces entre ramas que también aparecen en la matriz.</p>
+<pre><code class="language-mermaid">graph TD
+  %% Núcleo de riesgo
+  ACT[&quot;Activo&quot;] --&gt;|tiene| VAL[&quot;Valor&quot;]
+  VAL --&gt;|obliga a preservar| CIA[&quot;CIA: Confidencialidad, Integridad, Disponibilidad&quot;]
+  CIA --&gt;|se amplía con| AMP[&quot;Autenticidad, No repudio, Auditabilidad, Legalidad&quot;]
+  ACT --&gt;|presenta| VUL[&quot;Vulnerabilidad&quot;]
+  VUL --&gt;|explotada por| AME[&quot;Amenaza&quot;]
+  AME --&gt;|se materializa en| INC[&quot;Ataque / Incidente&quot;]
+  VUL &amp; AME --&gt;|determinan| RIE[&quot;Riesgo&quot;]
+  RIE --&gt;|lo calcula| OCT[&quot;Grupo de riesgos - OCTAVE&quot;]
+  RIE --&gt;|se gestiona con| POL[&quot;Política de seguridad&quot;]
+  COM[&quot;Comité y Responsable de seguridad&quot;] --&gt;|aprueban y ejecutan| POL
+  POL --&gt;|aplica| NDS[&quot;Necesidad de saber&quot;]
+  POL --&gt;|se sostiene con| EDU[&quot;Educación continua y auditorías&quot;]
+
+  %% Rama criptográfica
+  subgraph CRIPTO[&quot;Criptografía&quot;]
+    SIM[&quot;Cifrado simétrico: DES, 3DES, AES&quot;]
+    CLA[&quot;Cifrados clásicos: César, Vigenère, Playfair, transposición&quot;]
+    OTP[&quot;One-time pad&quot;]
+    DIS[&quot;Distribución de claves n(n-1)/2&quot;]
+    KDC[&quot;KDC + nonce&quot;]
+    ASI[&quot;Asimétrica: RSA, ElGamal, ECC&quot;]
+    DH[&quot;Diffie-Hellman&quot;]
+    OWF[&quot;Funciones de una vía: factorización, logaritmo discreto&quot;]
+    HASH[&quot;Hash: MD5, SHA&quot;]
+    FIR[&quot;Firma digital: RSA, DSA&quot;]
+    CER[&quot;Certificado digital&quot;]
+    SSH[&quot;SSH&quot;]
+    EST[&quot;Esteganografía&quot;]
+  end
+  CIA --&gt;|confidencialidad con| SIM
+  CLA --&gt;|cae ante| CRA[&quot;Criptoanálisis y fuerza bruta&quot;]
+  OTP --&gt;|es| INS[&quot;Incondicionalmente seguro&quot;]
+  SIM --&gt;|sufre| DIS
+  DIS --&gt;|se resuelve con| KDC
+  DIS --&gt;|se resuelve con| DH
+  DH --&gt;|da origen a| ASI
+  ASI --&gt;|se apoya en| OWF
+  CIA --&gt;|integridad con| HASH
+  HASH --&gt;|cifrado con privada| FIR
+  FIR --&gt;|garantiza| AMP
+  ASI --&gt;|ata clave a dueño con| CER
+  SSH --&gt;|combina| DH
+  SSH --&gt;|cifra datos con| SIM
+  EST --&gt;|oculta la existencia del| MSG[&quot;Mensaje&quot;]
+
+  %% Rama de identidad
+  subgraph IDENT[&quot;Identidad y biometría&quot;]
+    AUT[&quot;Autenticación&quot;]
+    SAB[&quot;Algo que sabe: password&quot;]
+    TIE[&quot;Algo que tiene: tarjeta&quot;]
+    ES[&quot;Algo que es: biometría&quot;]
+    BEST[&quot;Estática: huella, cara, mano, iris, retina&quot;]
+    BDIN[&quot;Dinámica: firma, voz, tecleo&quot;]
+    MC[&quot;Matriz de confusión&quot;]
+    FAR[&quot;FAR: falsa aceptación&quot;]
+    FRR[&quot;FRR: falso rechazo&quot;]
+    EER[&quot;EER&quot;]
+  end
+  POL --&gt;|exige| AUT
+  AUT --&gt; SAB
+  AUT --&gt; TIE
+  AUT --&gt; ES
+  ES --&gt; BEST
+  ES --&gt; BDIN
+  ES --&gt;|se evalúa con| MC
+  MC --&gt; FAR
+  MC --&gt; FRR
+  FAR &amp; FRR --&gt;|se cruzan en| EER
+  FAR -.-&gt;|si es alta rompe| CIA
+  FRR -.-&gt;|si es alta afecta disponibilidad| CIA
+
+  %% Rama de red
+  subgraph RED[&quot;Red y dispositivos&quot;]
+    RSEL[&quot;Router de selección&quot;]
+    ACLS[&quot;ACL estándar 1-99: IP origen&quot;]
+    ACLE[&quot;ACL extendida 100-199: protocolo, origen, destino, puerto&quot;]
+    DENY[&quot;Deny implícito&quot;]
+    HARD[&quot;Endurecer router: enable secret, SNMP, logging, anti-spoofing&quot;]
+    VLSM[&quot;VLSM y subredes&quot;]
+    LAN[&quot;Ataques LAN: ARP spoof, port flooding, DHCP spoof, VLAN hopping, DDoS&quot;]
+    WSH[&quot;Wireshark + port mirroring&quot;]
+    IDS[&quot;IDS Snort, Arpwatch&quot;]
+    MIT[&quot;Port security, DHCP snooping, DAI, DTP off&quot;]
+  end
+  NDS --&gt;|se traduce en| ACLE
+  RSEL --&gt;|implementa| ACLS
+  RSEL --&gt;|implementa| ACLE
+  ACLS &amp; ACLE --&gt;|terminan en| DENY
+  RSEL --&gt;|se protege con| HARD
+  VLSM --&gt;|segmenta para| ACLE
+  INC --&gt;|en la LAN| LAN
+  LAN --&gt;|se observa con| WSH
+  LAN --&gt;|se detecta con| IDS
+  LAN --&gt;|se mitiga con| MIT
+  IDS -.-&gt;|mismo dilema FP/FN| MC
+  WSH -.-&gt;|lee Telnet en claro, no| SSH
+
+  %% Rama de verificación
+  subgraph VERIF[&quot;Hacking ético&quot;]
+    ATK[&quot;Atacante&quot;]
+    ERR[&quot;SQLi, XSS, buffer overflow&quot;]
+    ISO[&quot;Ingeniería social&quot;]
+    MAL[&quot;Malware: virus, troyano, ransomware, rootkit&quot;]
+    BOT[&quot;IoT inseguro y botnets&quot;]
+    HE[&quot;Hacking ético&quot;]
+    PEN[&quot;Pentest: black, gray, white box&quot;]
+    AUD[&quot;Auditoría&quot;]
+  end
+  ATK --&gt;|explota| ERR
+  ATK --&gt;|explota| ISO
+  ATK --&gt;|usa| MAL
+  BOT --&gt;|lanza| LAN
+  ISO --&gt;|ataca| SAB
+  EDU --&gt;|mitiga| ISO
+  HE --&gt;|se realiza como| PEN
+  HE -.-&gt;|se diferencia de| AUD
+  PEN --&gt;|descubre| VUL
+  PEN --&gt;|recalcula| RIE
+
+  %% Rama de respuesta
+  subgraph RESP[&quot;Respuesta, forense y ley&quot;]
+    PYC[&quot;Proteja y continúe&quot;]
+    PYD[&quot;Persiga y demande&quot;]
+    FOR[&quot;Forense: identificar, preservar, analizar, presentar&quot;]
+    IMG[&quot;Imagen dd + hash&quot;]
+    CUS[&quot;Cadena de custodia&quot;]
+    VOL[&quot;Datos volátiles primero&quot;]
+    TL[&quot;Línea de tiempo&quot;]
+    INF[&quot;Informe ejecutivo y técnico&quot;]
+    LEY[&quot;Marco legal: LEC, LOPD, LSSI, Código Penal&quot;]
+    JUR[&quot;Problema de jurisdicción&quot;]
+  end
+  INC --&gt;|se responde con| PYC
+  INC --&gt;|se responde con| PYD
+  PYD --&gt;|exige| FOR
+  FOR --&gt;|preserva con| IMG
+  HASH --&gt;|prueba integridad de| IMG
+  IMG --&gt;|sostiene| CUS
+  FOR --&gt;|adquiere| VOL
+  FOR --&gt;|reconstruye| TL
+  FOR --&gt;|presenta| INF
+  INF --&gt;|debe respetar| LEY
+  ATK --&gt;|se oculta tras IP falsa, botnet, Tor| JUR
+  JUR --&gt;|complica| LEY
+  CIA --&gt;|incluye legalidad| LEY</code></pre>
+<p>Si el gráfico completo queda muy denso en tu visor, renderizá el núcleo más un solo bloque <code>subgraph</code> por vez.</p>
+<h2 id="cómo-defender-una-pregunta-integradora">Cómo defender una pregunta integradora</h2>
+<p>Una respuesta integradora sólida recorre la cadena en cuatro pasos y cierra con un ejemplo. Practicalo con cualquier par de nodos del mapa.</p>
+<ol><li><p><strong>Ubicá el activo y la propiedad en juego.</strong> Qué se protege y qué parte de la CIA ampliada se pone en riesgo.</p></li><li><p><strong>Nombrá la vulnerabilidad y la amenaza.</strong> Qué debilidad existe y quién o qué la explota.</p></li><li><p><strong>Elegí el control y justificá por qué ese.</strong> Criptográfico, de identidad, de red, de verificación o de respuesta, y qué propiedad restituye.</p></li><li><p><strong>Cerrá con gestión.</strong> Qué dice la política, cómo se verifica (auditoría o hacking ético) y qué pasa si falla (proteja y continúe o persiga y demande).</p></li></ol>
+<p>Ejemplo con un cruce de punta a punta, de la Clase 1 a forense: <em>&quot;La contraseña del administrador es un activo cuya confidencialidad sostiene todo lo demás. Si el router se administra por Telnet, un atacante con ARP spoof hace MITM y la lee en claro con Wireshark. El control es SSH, que acuerda la clave de sesión con Diffie-Hellman y cifra con un algoritmo simétrico, más DAI en el switch. Si igual hubo intrusión y la empresa decide perseguir y demandar, el perito adquiere primero los datos volátiles, hace la imagen con dd, la sella con un hash y mantiene la cadena de custodia para que la prueba valga.&quot;</em></p>
+<p>Tres puntos que el material deja flojos y conviene tener preparados:</p>
+<ul><li><p><strong>ISO 27001 y 27002 no aparecen en los archivos.</strong> Si te piden normativas ISO, vinculá la política y el comité de seguridad de la Clase 1 con el concepto de un sistema de gestión de seguridad de la información, y aclará que lo estudiaste por fuera del material.</p></li><li><p><strong>El marco legal del material es español</strong> (UOC: LEC, LOPD, LSSI, Código Penal). No hay leyes argentinas; si el tribunal las pide, conviene repasarlas aparte.</p></li><li><p><strong>PKI, TLS, IPsec y VPN figuran solo de pasada.</strong> El puente seguro es el certificado digital: ata una clave pública a su dueño y resuelve el ataque de intermediario sobre Diffie-Hellman.</p></li></ul>
+</body>
+</html>

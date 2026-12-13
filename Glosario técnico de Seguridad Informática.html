@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>Glosario técnico de Seguridad Informática</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="glosario-técnico-de-seguridad-informática">Glosario técnico de Seguridad Informática</h1>
+<p>Dec 13, 2026 · @Nahuel</p>
+<h2 id="cómo-usar-este-glosario">Cómo usar este glosario</h2>
+<p>Cada entrada trae la <strong>definición puntual</strong> (como la pediría un tribunal), un <strong>ejemplo concreto</strong> y, cuando el término se confunde con otro, la <strong>diferencia clave</strong>. Los ejes siguen el orden de las unidades de la cátedra, así que podés repasar de corrido o saltar al eje que te toque.</p>
+<table><thead><tr><th>Eje</th><th>Qué cubre</th><th>Material fuente</th></tr></thead><tbody><tr><td>1. Fundamentos, políticas y riesgos</td><td>Tríada CIA, servicios adicionales, organización de la seguridad, amenazas y tipos de ataque</td><td>Clases 1, Delitos Informáticos</td></tr><tr><td>2. Criptografía simétrica</td><td>Cifrados clásicos, bloque y flujo, DES/3DES, distribución de claves, esteganografía</td><td>Clave Simétrica, TEXTO1</td></tr><tr><td>3. Asimétrica, hash y firma</td><td>RSA, Diffie-Hellman, DSA, ECC, hash, firma digital, autenticación de entidad, SSH</td><td>Clase Claves asimétricas, Complementos, documento UNLP</td></tr><tr><td>4. Autenticación y biometría</td><td>Factores, biometría estática/dinámica, FAR/FRR, matriz de confusión, ROC</td><td>Biometría (pptx), Complementario, Actividad</td></tr><tr><td>5. Redes y dispositivos</td><td>Routers de selección, filtrado, ACL Cisco, wildcard, hardening de IOS, direccionamiento IP</td><td>Seguridad #6, Router Cisco, ACLs, 3Com IP</td></tr><tr><td>6. Ataques de red y Wireshark</td><td>ARP spoof, MAC flooding, DDoS, DHCP spoof, VLAN hopping, filtros, Snort</td><td>Análisis de tráfico con Wireshark</td></tr><tr><td>7. Hacking ético y pentesting</td><td>Pentest, caja negra/gris/blanca, fases, ingeniería social, Kali y herramientas, malware</td><td>Hacking Ético, Delitos Informáticos</td></tr><tr><td>8. Delitos y forense</td><td>Informática forense, cadena de custodia, fases, marco legal, herramientas</td><td>Análisis forense (UOC), Delitos Informáticos</td></tr></tbody></table>
+<p>Ojo con dos cosas del material: el marco legal que trae es <strong>español</strong> (LOPD, LSSI-CE, Código Penal de España, del apunte de la UOC), y no hay apuntes de ISO 27001/27002 ni de leyes argentinas, así que no aparecen acá.</p>
+<h2 id="eje-1-fundamentos-políticas-y-riesgos">Eje 1: Fundamentos, políticas y riesgos</h2>
+<p><strong>Activo</strong></p>
+<ul><li><p><em>Definición:</em> Todo recurso que tiene valor para la organización (datos, software, hardware, instalaciones, personas) y que por eso debe ser protegido. La cátedra lo encadena así: el activo tiene valor, debe protegerse de alguien y eso requiere implementación.</p></li><li><p><em>Ejemplo:</em> La base de notas de una universidad: si se altera o filtra, el daño es académico, legal y de reputación.</p></li></ul>
+<p><strong>Seguridad de la información / Tríada CIA (Confidencialidad, Integridad, Disponibilidad)</strong></p>
+<ul><li><p><em>Definición:</em> Los tres atributos que hay que preservar prioritariamente sobre la información. Cualquier control de la materia se justifica porque protege uno o más de ellos.</p></li><li><p><em>Ejemplo:</em> Cifrar un backup protege confidencialidad; hashearlo protege integridad; tenerlo replicado protege disponibilidad.</p></li></ul>
+<p><strong>Confidencialidad</strong></p>
+<ul><li><p><em>Definición:</em> Garantía de que la información solo es accesible para quienes están autorizados a conocerla.</p></li><li><p><em>Ejemplo:</em> Un sniffer que captura una contraseña de Telnet en texto claro viola la confidencialidad.</p></li><li><p><em>Diferencia clave:</em> Confidencialidad impide <em>leer</em>; integridad impide <em>modificar sin que se note</em>.</p></li></ul>
+<p><strong>Integridad</strong></p>
+<ul><li><p><em>Definición:</em> Garantía de que la información no fue alterada, borrada o insertada de forma no autorizada, o de que cualquier alteración es detectable.</p></li><li><p><em>Ejemplo:</em> Un atacante cambia el monto de una transferencia en tránsito; el hash del mensaje ya no coincide y se detecta.</p></li></ul>
+<p><strong>Disponibilidad</strong></p>
+<ul><li><p><em>Definición:</em> Garantía de que la información y los servicios están accesibles para los usuarios autorizados cuando los necesitan.</p></li><li><p><em>Ejemplo:</em> Un DDoS o un ransomware atacan la disponibilidad: los datos existen pero no se pueden usar.</p></li></ul>
+<p><strong>Autenticidad</strong></p>
+<ul><li><p><em>Definición:</em> Propiedad que garantiza el origen de la información y asegura su validez en tiempo, forma y distribución.</p></li><li><p><em>Ejemplo:</em> Un mail firmado digitalmente prueba que lo envió el titular de la clave privada.</p></li><li><p><em>Diferencia clave:</em> Autenticidad prueba <em>quién</em> lo generó; integridad prueba que <em>no cambió</em>.</p></li></ul>
+<p><strong>Auditabilidad</strong></p>
+<ul><li><p><em>Definición:</em> Capacidad de un sistema de definir y conservar los elementos (logs, registros) que permiten reconstruir después qué pasó, quién lo hizo y cuándo.</p></li><li><p><em>Ejemplo:</em> Los logs AAA de un router Cisco registran cada cambio de privilegio y cada comando ejecutado.</p></li></ul>
+<p><strong>Protección a la duplicación (anti-replay)</strong></p>
+<ul><li><p><em>Definición:</em> Propiedad que impide que una transmisión se repita o se copie para retransmitirla después.</p></li><li><p><em>Ejemplo:</em> Un atacante graba la orden &quot;transferir $1000&quot; y la reenvía diez veces; nonces o marcas de tiempo lo impiden.</p></li></ul>
+<p><strong>No repudio</strong></p>
+<ul><li><p><em>Definición:</em> Propiedad que evita que el emisor niegue haber enviado una información que envió (no repudio de origen) o que el receptor niegue haberla recibido (no repudio de destino).</p></li><li><p><em>Ejemplo:</em> Alicia firma digitalmente una orden de compra; después no puede decir que la generó Bob.</p></li><li><p><em>Diferencia clave:</em> La criptografía simétrica no da no repudio porque ambas partes tienen la misma clave; la firma digital (asimétrica) sí.</p></li></ul>
+<p><strong>Legalidad</strong></p>
+<ul><li><p><em>Definición:</em> Cumplimiento de las leyes, normas, reglamentaciones y disposiciones a las que está sujeta la organización.</p></li><li><p><em>Ejemplo:</em> Tratar datos de salud exige las medidas de nivel alto que fija la normativa de protección de datos.</p></li></ul>
+<p><strong>Confiabilidad de la información</strong></p>
+<ul><li><p><em>Definición:</em> Que la información sea adecuada para tomar y ejecutar decisiones.</p></li><li><p><em>Ejemplo:</em> Un tablero de ventas alimentado con datos duplicados lleva a decisiones erróneas aunque nadie lo haya atacado.</p></li></ul>
+<p><strong>Amenaza</strong></p>
+<ul><li><p><em>Definición:</em> Peligro potencial: cualquier evento o agente que puede aprovechar una vulnerabilidad y causar daño a un activo.</p></li><li><p><em>Ejemplo:</em> Un ransomware que circula por correo es una amenaza para todos los equipos de la empresa.</p></li><li><p><em>Diferencia clave:</em> La amenaza viene de afuera del activo (agente); la vulnerabilidad es una debilidad del propio activo.</p></li></ul>
+<p><strong>Vulnerabilidad</strong></p>
+<ul><li><p><em>Definición:</em> Debilidad de un sistema (en datos, software, hardware/física o transmisión) que puede ser explotada por una amenaza.</p></li><li><p><em>Ejemplo:</em> Un formulario web que no valida la entrada y permite SQL Injection.</p></li></ul>
+<p><strong>Riesgo</strong></p>
+<ul><li><p><em>Definición:</em> Posibilidad de que una amenaza explote una vulnerabilidad y genere un impacto sobre un activo; se gestiona reduciendo probabilidad o impacto.</p></li><li><p><em>Ejemplo:</em> Servidor sin parchear expuesto a Internet: alta probabilidad e impacto, riesgo alto.</p></li></ul>
+<p><strong>OCTAVE (Operationally Critical Threat, Asset, and Vulnerability Evaluation)</strong></p>
+<ul><li><p><em>Definición:</em> Framework de evaluación de riesgos centrado en activos críticos, amenazas y vulnerabilidades; lo usa el Grupo de Riesgos del security team.</p></li><li><p><em>Ejemplo:</em> El analista de riesgo identifica el ERP como activo crítico y prioriza sus controles.</p></li></ul>
+<p><strong>Política de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> Documento escrito, aprobado por la dirección, que fija normas y procedimientos para el uso de sistemas e información. Da consistencia, distribuye conocimiento, marca límites y crece con la organización.</p></li><li><p><em>Ejemplo:</em> &quot;No se permiten contraseñas iguales al nombre de usuario y las cuentas sin uso se desactivan&quot;.</p></li><li><p><em>Diferencia clave:</em> La política dice <em>qué</em> se exige; el procedimiento dice <em>cómo</em> cumplirlo.</p></li></ul>
+<p><strong>Características de una buena política</strong></p>
+<ul><li><p><em>Definición:</em> Lenguaje claro, sin ambigüedades, pocas sentencias por política, y debe indicar número de revisión, cambios, quién la aprobó, responsabilidades, propósito, ámbito y anexos.</p></li><li><p><em>Ejemplo:</em> Una política de backup versión 3.1 aprobada por el comité, aplicable a todos los servidores de producción.</p></li></ul>
+<p><strong>Comité de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> Cuerpo integrado por representantes de todas las áreas sustantivas (según ONTI) que garantiza el apoyo de las autoridades: propone políticas, monitorea riesgos, supervisa incidentes y aprueba controles.</p></li><li><p><em>Ejemplo:</em> Ante un incidente de fuga, el comité supervisa la investigación y aprueba nuevos controles de DLP.</p></li></ul>
+<p><strong>Security team</strong></p>
+<ul><li><p><em>Definición:</em> Equipo formado por Grupo Ejecutivo (autoridad y visión), Grupo de Riesgos (cálculo de riesgos), Grupo de Seguridad (operación diaria) y Grupo de Auditoría (chequeos y balances).</p></li><li><p><em>Ejemplo:</em> Seguridad detecta una vulnerabilidad, Riesgos la valora, Ejecutivo asigna presupuesto y Auditoría verifica la corrección.</p></li></ul>
+<p><strong>Responsable de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> Persona que implementa, monitorea y verifica el cumplimiento de las normas; preferentemente a tiempo completo, con voz en reuniones, y dirige el comité.</p></li><li><p><em>Ejemplo:</em> El CISO recibe la sugerencia de un usuario sobre phishing y la lleva al comité.</p></li></ul>
+<p><strong>Principio de necesidad de saber (need to know)</strong></p>
+<ul><li><p><em>Definición:</em> Solo se da acceso a quien necesita la información para su tarea; si no la necesita, no debe tener acceso ni al servidor que la contiene.</p></li><li><p><em>Ejemplo:</em> Un empleado de ventas no accede al servidor de sueldos aunque esté en la misma red.</p></li></ul>
+<p><strong>Proteger y continuar / Perseguir y demandar</strong></p>
+<ul><li><p><em>Definición:</em> Las dos respuestas ante una violación. Proteger y continuar cierra el hueco para seguir operando; perseguir y demandar deja al intruso actuar bajo vigilancia para reunir pruebas.</p></li><li><p><em>Ejemplo:</em> Se persigue si el sistema está bien protegido, hay buenos respaldos, el ataque es repetitivo y el intruso es controlable; se protege si la empresa es vulnerable o el daño puede ser grande.</p></li></ul>
+<p><strong>Violación de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> Incumplimiento de la política, que puede darse por negligencia, accidente, ignorancia de la política o de forma deliberada.</p></li><li><p><em>Ejemplo:</em> Un empleado que comparte su contraseña por desconocer la norma comete una violación por ignorancia.</p></li></ul>
+<p><strong>Ataque pasivo</strong></p>
+<ul><li><p><em>Definición:</em> Ataque que solo escucha o monitorea transmisiones para obtener información, sin modificarla. Sus dos tipos son la divulgación del contenido y el análisis de tráfico. Es difícil de detectar, así que se previene (cifrado).</p></li><li><p><em>Ejemplo:</em> Capturar con Wireshark las credenciales FTP que viajan en claro.</p></li><li><p><em>Diferencia clave:</em> El pasivo se <em>previene</em>; el activo se <em>detecta y se recupera</em>.</p></li></ul>
+<p><strong>Ataque activo</strong></p>
+<ul><li><p><em>Definición:</em> Ataque que modifica el flujo de datos o crea uno falso. Tipos: suplantación (masquerade), repetición (replay), modificación de mensajes y denegación de servicio.</p></li><li><p><em>Ejemplo:</em> Un man-in-the-middle que altera respuestas HTTP para inyectar un iframe malicioso.</p></li></ul>
+<p><strong>Interrupción, intercepción, modificación y fabricación</strong></p>
+<ul><li><p><em>Definición:</em> Las cuatro amenazas al flujo normal de información (Stallings). Interrupción ataca disponibilidad; intercepción, confidencialidad; modificación, integridad; fabricación, autenticidad.</p></li><li><p><em>Ejemplo:</em> Cortar un enlace es interrupción; insertar un mensaje falso en nombre de otro es fabricación.</p></li></ul>
+<p><strong>Clases de ataques (perfil del atacante)</strong></p>
+<ul><li><p><em>Definición:</em> Además de pasivo y activo, la cátedra distingue el ataque de cercanía (acceso físico), el factor interno (insider) y el ataque de distribución (alterar hardware o software antes de que llegue al usuario).</p></li><li><p><em>Ejemplo:</em> Un proveedor que instala un backdoor en el firmware de un equipo antes de entregarlo es un ataque de distribución.</p></li></ul>
+<p><strong>Tipos de ataques (lista de la cátedra)</strong></p>
+<ul><li><p><em>Definición:</em> Basados en contraseñas, intercepción de paquetes, accesos de confianza, falsas IP (spoofing), ingeniería social, predicción de secuencia TCP, secuestro de sesiones, vulnerabilidad tecnológica y bibliotecas compartidas.</p></li><li><p><em>Ejemplo:</em> Predicción de secuencia: el atacante adivina el número de secuencia TCP para inyectar paquetes en una sesión ajena.</p></li></ul>
+<p><strong>CAPEC, MAEC, OWASP, WASC-TC, ISC</strong></p>
+<ul><li><p><em>Definición:</em> Fuentes de seguimiento de amenazas: CAPEC enumera patrones de ataque, MAEC caracteriza malware (ambos de MITRE), OWASP y WASC clasifican amenazas a aplicaciones web, e ISC (SANS) monitorea Internet.</p></li><li><p><em>Ejemplo:</em> Para preparar un pentest web se consulta el OWASP Top 10.</p></li></ul>
+<p><strong>Principios de seguridad (de la cátedra)</strong></p>
+<ul><li><p><em>Definición:</em> Soluciones simples; menos es más (más código, más superficie de ataque); preferir open source; el firewall es un concepto, no una solución mágica; mantenerse actualizado; no existe seguridad al 100%.</p></li><li><p><em>Ejemplo:</em> Desinstalar servicios innecesarios de un servidor reduce su superficie de ataque.</p></li></ul>
+<p><strong>Educación en seguridad</strong></p>
+<ul><li><p><em>Definición:</em> La cátedra pide <em>educar, no entrenar</em>, y de forma continua, porque lo aprendido se olvida (curva del olvido).</p></li><li><p><em>Ejemplo:</em> Campañas trimestrales de concientización sobre phishing en lugar de una única charla de ingreso.</p></li></ul>
+<h2 id="eje-2-criptografía-simétrica">Eje 2: Criptografía simétrica</h2>
+<p><strong>Criptología, criptografía, criptoanálisis y esteganografía</strong></p>
+<ul><li><p><em>Definición:</em> La criptología es la ciencia general; la criptografía diseña algoritmos y protocolos para proteger la información; el criptoanálisis busca romperlos sin autorización (cada intento es un <em>ataque</em>); la esteganografía oculta la existencia misma del mensaje.</p></li><li><p><em>Ejemplo:</em> AES es criptografía; buscar su clave por fuerza bruta es criptoanálisis; esconder un texto en una imagen es esteganografía.</p></li><li><p><em>Diferencia clave:</em> La criptografía hace el mensaje <em>ininteligible</em>; la esteganografía lo hace <em>invisible</em>.</p></li></ul>
+<p><strong>Criptosistema</strong></p>
+<ul><li><p><em>Definición:</em> Tupla {P, C, K, E, D}: espacio de textos planos, de textos cifrados, de claves, y familias de funciones de cifrado y descifrado, tal que descifrar lo cifrado devuelve el original.</p></li><li><p><em>Ejemplo:</em> En el César, P y C son el alfabeto, K = {1..25}, E suma la clave y D la resta.</p></li></ul>
+<p><strong>Texto plano / texto cifrado / clave / algoritmo</strong></p>
+<ul><li><p><em>Definición:</em> El texto plano es el mensaje legible; el cifrado, su versión transformada; el algoritmo es el procedimiento y la clave el parámetro secreto que lo particulariza.</p></li><li><p><em>Ejemplo:</em> En &quot;PERRO → SHUUR&quot; el algoritmo es desplazar letras y la clave es 3.</p></li></ul>
+<p><strong>Principio de Kerckhoffs</strong></p>
+<ul><li><p><em>Definición:</em> La seguridad de un criptosistema debe depender solo del secreto de la clave, no del secreto del algoritmo.</p></li><li><p><em>Ejemplo:</em> AES es público y sigue siendo seguro; en sistemas comerciales el algoritmo se publica y la clave se guarda (en los militares a veces ambos son secretos).</p></li></ul>
+<p><strong>Criptografía simétrica (clave secreta o privada)</strong></p>
+<ul><li><p><em>Definición:</em> Esquema en el que emisor y receptor comparten una única clave secreta, usada tanto para cifrar como para descifrar. Es rápida, pero arrastra el problema de distribuir la clave y no brinda no repudio.</p></li><li><p><em>Ejemplo:</em> Dos sucursales cifran el tráfico de su VPN con AES usando la misma clave.</p></li><li><p><em>Diferencia clave:</em> Simétrica = una clave compartida y rápida; asimétrica = par de claves, resuelve distribución y firma pero es 100 a 1000 veces más lenta.</p></li></ul>
+<p><strong>Incondicionalmente seguro vs. computacionalmente seguro</strong></p>
+<ul><li><p><em>Definición:</em> Un esquema es incondicionalmente seguro si el criptoanálisis es imposible aun con recursos infinitos (solo el cifrado de un solo uso). Es computacionalmente seguro si romperlo cuesta más que lo que se obtiene o lleva más tiempo que la vida útil del secreto.</p></li><li><p><em>Ejemplo:</em> Una clave de 128 bits no es irrompible, pero probarlas todas llevaría más que la edad del universo.</p></li></ul>
+<p><strong>Cifrado de un solo uso (One-Time Pad)</strong></p>
+<ul><li><p><em>Definición:</em> Cifrado con una clave aleatoria al menos tan larga como el mensaje y usada una sola vez. Es imposible de romper pero poco práctico.</p></li><li><p><em>Ejemplo:</em> El ejercicio de Vigenère de la cátedra: con clave tan larga como el mensaje, el mismo criptograma se puede &quot;descifrar&quot; como dos mensajes distintos (Mr. Mustard o Miss Scarlet), así que el criptoanalista no puede decidir.</p></li></ul>
+<p><strong>Cifrado por sustitución</strong></p>
+<ul><li><p><em>Definición:</em> Técnica que reemplaza cada símbolo del texto plano por otro, manteniendo su posición.</p></li><li><p><em>Ejemplo:</em> César, monoalfabético, Beaufort y Playfair son sustituciones.</p></li><li><p><em>Diferencia clave:</em> La sustitución <em>disfraza</em> las letras; la transposición las <em>reordena</em> sin disfrazarlas.</p></li></ul>
+<p><strong>Código César</strong></p>
+<ul><li><p><em>Definición:</em> Sustitución monoalfabética que desplaza cada letra un número fijo de posiciones: Yi = (Xi + Z) mod 26. Solo tiene 25 claves posibles.</p></li><li><p><em>Ejemplo:</em> Con desplazamiento 3, PERRO se cifra como SHUUR; se rompe con 25 pruebas de fuerza bruta.</p></li></ul>
+<p><strong>Cifrado monoalfabético</strong></p>
+<ul><li><p><em>Definición:</em> Sustitución en la que cada letra se reemplaza por otra según una permutación arbitraria del alfabeto (26! ≈ 4×10²⁶ claves). Es vulnerable al análisis de frecuencias.</p></li><li><p><em>Ejemplo:</em> TEXTO1.doc de la cátedra está cifrado así: contando qué letra aparece más se deduce que corresponde a la E.</p></li></ul>
+<p><strong>Cifrado polialfabético (Vigenère / Beaufort)</strong></p>
+<ul><li><p><em>Definición:</em> Sustitución que usa varios alfabetos según una palabra clave que se repite; la misma letra plana puede dar distintas letras cifradas. Beaufort resta en vez de sumar (clave − texto mod 26).</p></li><li><p><em>Ejemplo:</em> Con clave WIND, la T de &quot;THIS&quot; da D porque 22 − 19 = 3.</p></li></ul>
+<p><strong>Cifrado Playfair</strong></p>
+<ul><li><p><em>Definición:</em> Sustitución por digramas (pares de letras) sobre una matriz de 5×5 armada con una palabra clave y el resto del alfabeto (I/J juntas).</p></li><li><p><em>Ejemplo:</em> Con clave GALPONES, CRIPTOGRAFIA se parte en CR IP TO GR AF IA y se cifra como SU TB UP LM EQ FP.</p></li></ul>
+<p><strong>Cifrado por transposición</strong></p>
+<ul><li><p><em>Definición:</em> Técnica que reordena las letras del mensaje sin cambiarlas, por ejemplo escribiéndolo en filas bajo una palabra clave y leyendo las columnas en el orden alfabético de la clave.</p></li><li><p><em>Ejemplo:</em> Con clave VAMPIRO, &quot;ENVIEN LOS FONDOS POR MAR&quot; se lee por columnas y da NSPENMVFOLORIORNDAEOS.</p></li></ul>
+<p><strong>Escítala</strong></p>
+<ul><li><p><em>Definición:</em> Dispositivo de transposición de la antigüedad: una varilla de diámetro fijo sobre la que se enrolla la cinta del mensaje; el diámetro actúa como clave.</p></li><li><p><em>Ejemplo:</em> Sin una varilla del mismo grosor, la cinta desenrollada es una secuencia de letras sin sentido.</p></li></ul>
+<p><strong>Máquina Enigma</strong></p>
+<ul><li><p><em>Definición:</em> Máquina electromecánica de rotores usada por Alemania en la Segunda Guerra Mundial, que implementaba una sustitución polialfabética que cambiaba con cada tecla.</p></li><li><p><em>Ejemplo:</em> Su ruptura en Bletchley Park mostró que, con tiempo y recursos suficientes, la mayoría de los sistemas pueden criptoanalizarse.</p></li></ul>
+<p><strong>Cifrado en bloque</strong></p>
+<ul><li><p><em>Definición:</em> Cifra el mensaje en bloques de tamaño fijo, cada uno de forma independiente de su posición; dos bloques iguales con la misma clave dan el mismo cifrado y se pueden descifrar solo los bloques de interés.</p></li><li><p><em>Ejemplo:</em> DES cifra bloques de 64 bits; AES, de 128.</p></li><li><p><em>Diferencia clave:</em> El de bloque procesa trozos fijos; el de flujo procesa bit a bit o byte a byte.</p></li></ul>
+<p><strong>Cifrado de flujo</strong></p>
+<ul><li><p><em>Definición:</em> Cifra el mensaje símbolo a símbolo combinándolo (normalmente con XOR) con un flujo de clave pseudoaleatorio generado a partir de la clave.</p></li><li><p><em>Ejemplo:</em> RC4, usado históricamente en WEP y SSL.</p></li></ul>
+<p><strong>DES (Data Encryption Standard)</strong></p>
+<ul><li><p><em>Definición:</em> Cifrador de bloque simétrico de 64 bits con clave efectiva de 56 bits, basado en una red de Feistel de 16 rondas. Hoy es inseguro por el tamaño de su clave.</p></li><li><p><em>Ejemplo:</em> Una clave de 56 bits se rompe por fuerza bruta en horas o días.</p></li></ul>
+<p><strong>3DES (Triple DES)</strong></p>
+<ul><li><p><em>Definición:</em> Aplica DES tres veces (cifrar-descifrar-cifrar) con dos o tres claves, para llevar la clave efectiva a 112 o 168 bits sin cambiar el algoritmo.</p></li><li><p><em>Ejemplo:</em> Los bancos lo usaron para extender la vida de sus equipos DES.</p></li></ul>
+<p><strong>AES (Advanced Encryption Standard)</strong></p>
+<ul><li><p><em>Definición:</em> Cifrador de bloque simétrico estándar actual, con bloques de 128 bits y claves de 128, 192 o 256 bits.</p></li><li><p><em>Ejemplo:</em> En el esquema híbrido, RSA transporta una clave AES y AES cifra los datos.</p></li></ul>
+<p><strong>Longitud de clave y nivel de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> En simétrica, n bits de clave dan 2ⁿ claves posibles. 56-64 bits resisten horas o días; 112-128 bits, décadas; 256 bits, décadas incluso con computación cuántica. Un espacio grande es necesario pero no suficiente.</p></li><li><p><em>Ejemplo:</em> Una clave simétrica de 80 bits equivale en seguridad a RSA de 1024 bits.</p></li></ul>
+<p><strong>Fuerza bruta</strong></p>
+<ul><li><p><em>Definición:</em> Ataque que prueba todas las claves posibles hasta encontrar la correcta; su costo crece exponencialmente con la longitud de la clave.</p></li><li><p><em>Ejemplo:</em> Romper el César requiere como máximo 25 intentos.</p></li></ul>
+<p><strong>Confidencialidad del tráfico (relleno de tráfico)</strong></p>
+<ul><li><p><em>Definición:</em> Aun cifrado, el tráfico revela quiénes se comunican, con qué frecuencia y con qué patrones. Se protege generando mensajes aleatorios cuando no hay datos que enviar.</p></li><li><p><em>Ejemplo:</em> Un aumento súbito de tráfico entre dos embajadas delata un evento aunque no se lea ningún mensaje.</p></li></ul>
+<p><strong>Cifrado de enlace vs. cifrado extremo a extremo</strong></p>
+<ul><li><p><em>Definición:</em> El de enlace cifra en cada salto (muchos dispositivos, alta seguridad, pero se descifra en cada switch); el extremo a extremo cifra en el origen y descifra en el destino, con el payload cifrado y los encabezados en claro. Para máxima seguridad se combinan.</p></li><li><p><em>Ejemplo:</em> HTTPS es extremo a extremo; el cifrado de un radioenlace punto a punto es de enlace.</p></li></ul>
+<p><strong>Problema de distribución de claves</strong></p>
+<ul><li><p><em>Definición:</em> La clave simétrica debe llegar al receptor por un canal seguro, y con n usuarios se necesitan n(n−1)/2 claves.</p></li><li><p><em>Ejemplo:</em> 100 personas necesitan 4950 claves; 1000 personas, casi medio millón.</p></li></ul>
+<p><strong>KDC (Key Distribution Center) y nonce</strong></p>
+<ul><li><p><em>Definición:</em> Tercero de confianza que comparte una clave maestra con cada usuario y entrega claves de sesión (Ks) a pedido. El nonce es un número de un solo uso que garantiza que la respuesta es fresca.</p></li><li><p><em>Ejemplo:</em> A pide al KDC hablar con B enviando IDa, IDb y N1; el KDC responde, cifrado con Ka, la Ks, el pedido, N1 y un paquete cifrado con Kb para B. Diffie criticó que el KDC concentra el riesgo, y eso abrió paso a la clave pública.</p></li></ul>
+<p><strong>Esteganografía / ocultamiento</strong></p>
+<ul><li><p><em>Definición:</em> Técnica que distribuye un mensaje dentro de otro inocente para ocultar que existe; consume muchos recursos.</p></li><li><p><em>Ejemplo:</em> Usar el bit menos significativo de cada píxel de una imagen de 2048×3072 a 24 bits permite ocultar varios megas sin que se note; también, la primera letra de cada palabra de un texto.</p></li></ul>
+<h2 id="eje-3-criptografía-asimétrica-hash-y-firma-digital">Eje 3: Criptografía asimétrica, hash y firma digital</h2>
+<p><strong>Criptografía asimétrica (de clave pública)</strong></p>
+<ul><li><p><em>Definición:</em> Cada usuario genera un par de claves matemáticamente relacionadas: una pública, que se difunde, y una privada, que solo él conoce. Lo que se cifra con una se descifra con la otra. Se basa en funciones matemáticas sobre números, no en sustituciones y permutaciones.</p></li><li><p><em>Ejemplo:</em> Cualquiera cifra un mensaje con la clave pública de Bob, y solo Bob puede descifrarlo con su privada.</p></li><li><p><em>Diferencia clave:</em> Resuelve la distribución de claves (no hace falta canal seguro previo) y permite firma, pero es mucho más lenta que la simétrica.</p></li></ul>
+<p><strong>Cifrar con la clave pública vs. con la clave privada</strong></p>
+<ul><li><p><em>Definición:</em> Cifrar con la pública del receptor da <strong>confidencialidad</strong> (solo él descifra). Cifrar con la privada del emisor da <strong>autenticación y no repudio</strong>, pero no confidencialidad, porque cualquiera puede descifrar con la pública.</p></li><li><p><em>Ejemplo:</em> Para un mensaje secreto se usa la pública de Bob; para probar autoría, Alicia cifra con su privada.</p></li></ul>
+<p><strong>Función de una sola vía (OWF)</strong></p>
+<ul><li><p><em>Definición:</em> Función en la que y = f(x) es fácil de calcular pero x = f⁻¹(y) es computacionalmente inviable.</p></li><li><p><em>Ejemplo:</em> Multiplicar dos primos grandes es trivial; factorizar el producto no.</p></li></ul>
+<p><strong>Función trampa de una sola vía (TOWF)</strong></p>
+<ul><li><p><em>Definición:</em> Función de una sola vía que se invierte fácilmente si se conoce una información extra (la trampa).</p></li><li><p><em>Ejemplo:</em> En RSA, conocer p y q (o d) es la trampa que permite descifrar.</p></li><li><p><em>Diferencia clave:</em> La OWF no se invierte nunca; la TOWF se invierte con la clave privada.</p></li></ul>
+<p><strong>Factorización de enteros y logaritmo discreto</strong></p>
+<ul><li><p><em>Definición:</em> Los dos problemas matemáticos difíciles sobre los que se apoya la clave pública. RSA se basa en factorizar n = p·q; Diffie-Hellman, ElGamal y DSA en calcular x a partir de gˣ mod p.</p></li><li><p><em>Ejemplo:</em> Conociendo 2, 53 y 45, es inviable para números grandes saber que 45 = 2²⁹ mod 53.</p></li></ul>
+<p><strong>Aritmética modular, Euclides, Euler y Fermat</strong></p>
+<ul><li><p><em>Definición:</em> Herramientas matemáticas de la asimétrica: el algoritmo de Euclides calcula el mcd y su versión extendida el inverso modular; la función φ de Euler cuenta los coprimos con n (φ(p·q) = (p−1)(q−1)); Euler y el pequeño teorema de Fermat justifican que el descifrado RSA recupere el mensaje.</p></li><li><p><em>Ejemplo:</em> Con Euclides extendido se obtiene d = 77 como inverso de 5 módulo 96.</p></li></ul>
+<p><strong>Test de primalidad de Miller-Rabin</strong></p>
+<ul><li><p><em>Definición:</em> Prueba probabilística, la más usada, para verificar si un número grande es primo; se necesita para generar p y q.</p></li><li><p><em>Ejemplo:</em> OpenSSL la aplica al ejecutar genrsa.</p></li></ul>
+<p><strong>Teorema chino del resto y secreto dividido (k, t)-umbral</strong></p>
+<ul><li><p><em>Definición:</em> Esquema que divide un secreto en t partes (sombras) de modo que k cualesquiera lo reconstruyen y k−1 no alcanzan; se arma con el teorema chino del resto.</p></li><li><p><em>Ejemplo:</em> S = 123456 con k = 3 y t = 5: tres empleados juntos reconstruyen la clave de una operación crítica, dos no.</p></li></ul>
+<p><strong>RSA (Rivest, Shamir, Adleman)</strong></p>
+<ul><li><p><em>Definición:</em> Algoritmo asimétrico basado en la factorización. Se eligen primos p y q, n = p·q, φ = (p−1)(q−1), e coprimo con φ y d inverso de e mod φ. Pública {e, n}, privada {d, n}; C = Mᵉ mod n y M = Cᵈ mod n. Sirve para cifrar y para firmar.</p></li><li><p><em>Ejemplo (de la cátedra):</em> p = 7, q = 17, n = 119, φ = 96, e = 5, d = 77. Cifrar M = 19: 19⁵ mod 119 = 66; descifrar: 66⁷⁷ mod 119 = 19.</p></li></ul>
+<p><strong>Diffie-Hellman (DH)</strong></p>
+<ul><li><p><em>Definición:</em> Protocolo de intercambio de claves: las partes acuerdan públicamente un primo p y un generador α; A envía αᵃ, B envía αᵇ, y ambos calculan αᵃᵇ sin que la clave viaje. No cifra ni firma por sí mismo y, sin autenticación, es vulnerable a man-in-the-middle.</p></li><li><p><em>Ejemplo (de la cátedra):</em> p = 53, α = 2, a = 29, b = 19: A envía 45, B envía 12, ambos obtienen 21.</p></li><li><p><em>Diferencia clave:</em> DH <em>acuerda</em> una clave; RSA puede <em>transportarla</em> cifrada y además firmar.</p></li></ul>
+<p><strong>ElGamal</strong></p>
+<ul><li><p><em>Definición:</em> Criptosistema asimétrico de cifrado y firma basado en el logaritmo discreto; DSA es una aplicación práctica de su esquema de firma.</p></li><li><p><em>Ejemplo:</em> GnuPG lo ofrece como alternativa a RSA para cifrar.</p></li></ul>
+<p><strong>DSA (Digital Signature Algorithm)</strong></p>
+<ul><li><p><em>Definición:</em> Algoritmo estándar de firma digital (de NIST) basado en el logaritmo discreto; solo firma, no cifra.</p></li><li><p><em>Ejemplo:</em> Un servidor SSH puede autenticarse ante el cliente con una clave DSA.</p></li></ul>
+<p><strong>ECC (criptografía de curvas elípticas), ECDH y ECDSA</strong></p>
+<ul><li><p><em>Definición:</em> Generalización del logaritmo discreto sobre los puntos de una curva elíptica; logra la misma seguridad con claves mucho más cortas. ECDH es DH sobre curvas y ECDSA es DSA sobre curvas.</p></li><li><p><em>Ejemplo:</em> Para 128 bits de seguridad, RSA necesita 3072 bits y ECC solo 256, ideal para celulares y tarjetas.</p></li></ul>
+<p><strong>Nivel de seguridad y equivalencia de claves</strong></p>
+<ul><li><p><em>Definición:</em> Un algoritmo tiene n bits de seguridad si el mejor ataque requiere 2ⁿ pasos. Equivalencias: 80 bits = RSA/DH 1024 = ECC 160; 128 = 3072 / 256; 192 = 7680 / 384; 256 = 15360 / 512.</p></li><li><p><em>Ejemplo:</em> Una clave AES-128 y una RSA-3072 dan la misma seguridad.</p></li></ul>
+<p><strong>GNFS (criba general del cuerpo de números)</strong></p>
+<ul><li><p><em>Definición:</em> El ataque más eficiente conocido contra RSA: factoriza el módulo n para obtener p y q, y con ellos φ(n) y d.</p></li><li><p><em>Ejemplo:</em> Por esto las claves RSA de 512 bits ya fueron factorizadas y hoy se exigen 2048 o más.</p></li></ul>
+<p><strong>Criptografía híbrida</strong></p>
+<ul><li><p><em>Definición:</em> Combinación en la que la asimétrica establece o transporta una clave de sesión y la simétrica cifra los datos, aprovechando lo mejor de cada una.</p></li><li><p><em>Ejemplo:</em> SSL/TLS y SSH: DH o RSA acuerdan la clave y AES cifra la sesión.</p></li></ul>
+<p><strong>Función hash</strong></p>
+<ul><li><p><em>Definición:</em> Función que resume un mensaje de cualquier longitud en un valor de longitud fija (huella digital), de forma que sea de una sola vía y resistente a colisiones: un cambio mínimo en la entrada cambia todo el resultado.</p></li><li><p><em>Ejemplo:</em> En forense se calcula el SHA-1 o MD5 del disco original y de la copia para probar que son idénticos.</p></li><li><p><em>Diferencia clave:</em> El hash no usa clave y no se &quot;descifra&quot;; el cifrado es reversible con la clave.</p></li></ul>
+<p><strong>MD5 y SHA</strong></p>
+<ul><li><p><em>Definición:</em> Familias de funciones hash: MD5 genera 128 bits y SHA-1 160 bits; ambas tienen colisiones conocidas y hoy se prefiere SHA-2 (SHA-256).</p></li><li><p><em>Ejemplo:</em> sha1sum /dev/hda y sha1sum imagen.dd deben dar el mismo valor.</p></li></ul>
+<p><strong>HMAC (Hash Message Authentication Code)</strong></p>
+<ul><li><p><em>Definición:</em> Código de autenticación de mensaje que combina un hash con una clave secreta compartida; prueba integridad y origen, pero no da no repudio.</p></li><li><p><em>Ejemplo:</em> Un mail enviado con HMAC permite al receptor, que comparte la clave, comprobar que no fue alterado.</p></li><li><p><em>Diferencia clave:</em> HMAC usa clave simétrica (ambos pueden generarlo); la firma digital usa clave privada (solo el firmante).</p></li></ul>
+<p><strong>Firma digital</strong></p>
+<ul><li><p><em>Definición:</em> Mecanismo que asegura integridad del documento y autenticidad del remitente, y aporta no repudio. El emisor calcula el hash del mensaje y lo cifra con su clave privada; el receptor descifra la firma con la pública del emisor, recalcula el hash y compara: si coinciden, es válida.</p></li><li><p><em>Ejemplo:</em> Una actualización de software firmada por el fabricante: si un atacante cambia un byte, la verificación falla.</p></li><li><p><em>Diferencia clave:</em> La firma digital <em>no</em> da confidencialidad; si se quiere secreto, además hay que cifrar con la pública del receptor.</p></li></ul>
+<p><strong>Certificado digital y Autoridad de Certificación (CA)</strong></p>
+<ul><li><p><em>Definición:</em> Documento electrónico, firmado por una CA de confianza, que asocia una clave pública con una identidad. Resuelve el problema de saber si una clave pública es realmente de quien dice ser, y refuerza el no repudio.</p></li><li><p><em>Ejemplo:</em> El navegador confía en el certificado del banco porque está firmado por una CA de su lista.</p></li></ul>
+<p><strong>Autenticación de entidad vs. autenticación de mensaje</strong></p>
+<ul><li><p><em>Definición:</em> La de entidad ocurre en tiempo real y prueba la identidad de quien está del otro lado (identificación + verificación, RFC 2828). La de mensaje no es en tiempo real y prueba el origen de un mensaje.</p></li><li><p><em>Ejemplo:</em> 802.1X con RADIUS en Wi-Fi es autenticación de entidad; un mail con HMAC es de mensaje.</p></li></ul>
+<p><strong>Desafío-respuesta (challenge-response)</strong></p>
+<ul><li><p><em>Definición:</em> Método de autenticación de entidad en el que el verificador envía un desafío (nonce) y el solicitante demuestra conocer su secreto descifrándolo o firmándolo. Puede ser unilateral o mutuo, con nonces o con marcas de tiempo.</p></li><li><p><em>Ejemplo:</em> Bob envía un nonce cifrado con la pública de Alicia; si ella le devuelve el nonce en claro, probó tener la privada.</p></li></ul>
+<p><strong>Métodos de autenticación de entidad</strong></p>
+<ul><li><p><em>Definición:</em> Contraseña fija, contraseña de un solo uso (OTP), desafío-respuesta (con clave simétrica, asimétrica o firma), conocimiento cero (zero-knowledge) y biométrico.</p></li><li><p><em>Ejemplo:</em> Un token bancario genera una OTP distinta en cada ingreso.</p></li></ul>
+<p><strong>SSH (Secure Shell)</strong></p>
+<ul><li><p><em>Definición:</em> Protocolo para comunicaciones seguras que brinda cifrado, integridad y autenticación. Tiene tres capas sobre TCP: Transport Layer (integridad, confidencialidad, compresión y autenticación del servidor), User Authentication (autentica al cliente con contraseña o clave pública) y Connection (múltiples canales sobre el túnel). Usa DH para la clave de sesión y RSA o DSA para autenticar al servidor.</p></li><li><p><em>Ejemplo:</em> Administrar un router por SSH en vez de Telnet evita que un sniffer capture la contraseña.</p></li></ul>
+<p><strong>Lanzamiento de moneda por teléfono</strong></p>
+<ul><li><p><em>Definición:</em> Protocolo de la cátedra que usa una función unidireccional para que dos partes a distancia sorteen algo sin poder hacer trampa: Alicia envía f(x), Benito apuesta par o impar y luego Alicia revela x.</p></li><li><p><em>Ejemplo:</em> Alicia y Benito, divorciados, sortean quién se queda con el apunte de Seguridad.</p></li></ul>
+<h2 id="eje-4-autenticación-y-biometría">Eje 4: Autenticación y biometría</h2>
+<p><strong>Identificación, autenticación y autorización</strong></p>
+<ul><li><p><em>Definición:</em> Identificarse es declarar quién soy (un ID); autenticarse es probarlo (verificación de la credencial); autorizar es decidir qué puede hacer esa identidad ya probada.</p></li><li><p><em>Ejemplo:</em> Escribo mi usuario (identificación), pongo la huella (autenticación) y el sistema me deja ver solo mis notas (autorización).</p></li><li><p><em>Diferencia clave:</em> Autenticación responde &quot;¿sos quien decís?&quot;; autorización responde &quot;¿qué podés hacer?&quot;.</p></li></ul>
+<p><strong>Factores de autenticación (sabe, tiene, es)</strong></p>
+<ul><li><p><em>Definición:</em> Los sistemas tradicionales validan algo que el usuario SABE (contraseña), algo que TIENE (tarjeta, token) o algo que ES (dato biométrico). Combinar dos factores distintos es autenticación de dos factores.</p></li><li><p><em>Ejemplo:</em> Cajero automático: tarjeta (tiene) + PIN (sabe).</p></li></ul>
+<p><strong>Contraseña robusta</strong></p>
+<ul><li><p><em>Definición:</em> Defensa básica: al menos una minúscula, una mayúscula, un número y un símbolo; sin datos personales, palabras de diccionario ni secuencias; nunca reutilizada en dos servicios ni almacenada sin cifrar.</p></li><li><p><em>Ejemplo:</em> &quot;Juan1990&quot; cae ante un ataque de diccionario con reglas; una frase larga generada por un gestor de contraseñas no.</p></li></ul>
+<p><strong>Biometría</strong></p>
+<ul><li><p><em>Definición:</em> Del griego bio (vida) y metría (medición): métodos automáticos que identifican o verifican a una persona por sus características fisiológicas o de comportamiento.</p></li><li><p><em>Ejemplo:</em> Control de acceso a un datacenter por geometría de mano.</p></li></ul>
+<p><strong>Características de un rasgo biométrico</strong></p>
+<ul><li><p><em>Definición:</em> Universalidad (todos lo tienen), singularidad (distingue entre personas), estabilidad (no cambia con el tiempo), cuantificabilidad (se puede medir) y aceptabilidad (la gente acepta que se lo midan).</p></li><li><p><em>Ejemplo:</em> La retina es muy singular y estable pero poco aceptable porque exige acercar el ojo a un retinógrafo.</p></li></ul>
+<p><strong>Biometría estática vs. dinámica</strong></p>
+<ul><li><p><em>Definición:</em> La estática mide aspectos físicos, lo que uno ES (huella, cara, mano, iris, retina, venas). La dinámica mide la conducta, lo que uno HACE (firma, voz, dinámica de tecleo).</p></li><li><p><em>Ejemplo:</em> Un lector de huella es estático; medir el ritmo al escribir la contraseña es dinámico.</p></li></ul>
+<p><strong>Identificación (1:N) vs. verificación (1:1)</strong></p>
+<ul><li><p><em>Definición:</em> En verificación el usuario declara su identidad y se compara su muestra con una sola plantilla. En identificación se compara contra toda la base para averiguar quién es.</p></li><li><p><em>Ejemplo:</em> Desbloquear el celular es verificación; buscar a un sospechoso en la base de huellas de la policía es identificación.</p></li></ul>
+<p><strong>Enrolamiento (inscripción) y plantilla de referencia</strong></p>
+<ul><li><p><em>Definición:</em> Paso previo en el que se captura el rasgo, se extraen sus características y se guarda una representación (plantilla o template) en una base de datos o tarjeta inteligente para comparar después.</p></li><li><p><em>Ejemplo:</em> Al dar de alta a un empleado se toman tres capturas de su huella y se guarda una plantilla de minucias.</p></li></ul>
+<p><strong>Módulos y subsistemas de un sistema biométrico</strong></p>
+<ul><li><p><em>Definición:</em> Módulos: inscripción, base de datos y reconocimiento (adquisición, extracción de características, comparación y decisión). El apunte complementario los describe como cinco subsistemas: recolección de datos, transmisión, procesado de señal, decisión y almacenamiento.</p></li><li><p><em>Ejemplo:</em> El sensor capta la huella, la comprime y la envía, el servidor extrae minucias y decide contra el umbral.</p></li></ul>
+<p><strong>Umbral de decisión</strong></p>
+<ul><li><p><em>Definición:</em> Valor de similitud a partir del cual el sistema acepta la muestra. Subirlo baja los falsos aceptados pero sube los falsos rechazados, y viceversa.</p></li><li><p><em>Ejemplo:</em> Un banco sube el umbral de su reconocimiento facial y deja afuera a clientes legítimos con poca luz.</p></li></ul>
+<p><strong>FAR (False Acceptance Rate, tasa de falsa aceptación)</strong></p>
+<ul><li><p><em>Definición:</em> Probabilidad de que el sistema acepte a un usuario no autorizado. Es un problema de seguridad.</p></li><li><p><em>Ejemplo:</em> Un lector barato acepta un dedo de silicona: FAR alta.</p></li><li><p><em>Diferencia clave:</em> FAR alta = problema de <em>seguridad</em>; FRR alta = problema con <em>el usuario</em>.</p></li></ul>
+<p><strong>FRR (False Rejection Rate, tasa de falso rechazo)</strong></p>
+<ul><li><p><em>Definición:</em> Probabilidad de que el sistema rechace a un usuario legítimo. Genera descontento en los usuarios.</p></li><li><p><em>Ejemplo:</em> Un empleado con los dedos lastimados no puede fichar.</p></li></ul>
+<p><strong>EER / CER (tasa de error igual)</strong></p>
+<ul><li><p><em>Definición:</em> Punto en el que FAR y FRR son iguales al mover el umbral; cuanto más bajo, mejor es el sistema en general.</p></li><li><p><em>Ejemplo:</em> Para comparar dos lectores de huella se elige el de menor EER.</p></li></ul>
+<p><strong>Matriz de confusión</strong></p>
+<ul><li><p><em>Definición:</em> Tabla que cruza lo predicho por el sistema con lo real: verdaderos positivos (VP), falsos positivos (FP), falsos negativos (FN) y verdaderos negativos (VN).</p></li><li><p><em>Ejemplo (de la actividad):</em> 50 VP, 10 FP, 5 FN y 35 VN en 100 pruebas dan 85% de aciertos y 15% de error.</p></li></ul>
+<p><strong>Falso positivo y falso negativo</strong></p>
+<ul><li><p><em>Definición:</em> Falso positivo: el sistema dice &quot;sí&quot; cuando la realidad es &quot;no&quot; (acepta a un no autorizado). Falso negativo: dice &quot;no&quot; cuando es &quot;sí&quot; (bloquea a un autorizado). Su gravedad depende del contexto.</p></li><li><p><em>Ejemplo:</em> En spam, un falso positivo manda un mail útil a la carpeta de spam (impacto alto); en medicina, un falso negativo no detecta la enfermedad (impacto alto).</p></li></ul>
+<p><strong>Exactitud (tasa de aciertos) y tasa de error</strong></p>
+<ul><li><p><em>Definición:</em> Aciertos = (VP + VN) / total; error = (FP + FN) / total = 1 − aciertos. Para que el sistema sirva, debe acertar mucho más que el azar (50% con dos clases, 33% con tres).</p></li><li><p><em>Ejemplo:</em> Con 90% del correo siendo spam, un filtro que marca todo como spam tiene 90% de exactitud y no sirve: es el desequilibrio de clases.</p></li></ul>
+<p><strong>Sensibilidad (recall), especificidad y precisión</strong></p>
+<ul><li><p><em>Definición:</em> En la definición estándar, sensibilidad = VP / (VP + FN), especificidad = VN / (VN + FP) y precisión = VP / (VP + FP). Ojo: la hoja de la actividad de la cátedra escribe sensibilidad como VP / (VP + FP) y especificidad como VN / (VN + FN); conviene confirmar con el profesor cuál espera.</p></li><li><p><em>Ejemplo (de la actividad):</em> De 12 perros y 10 gatos, el programa marca 8 como perros y acierta 5: VP = 5, FP = 3, FN = 7, VN = 7; precisión 5/8, recall 5/12.</p></li></ul>
+<p><strong>Curva ROC (Receiver Operating Characteristic)</strong></p>
+<ul><li><p><em>Definición:</em> Gráfico de la tasa de verdaderos positivos (eje Y) contra la de falsos positivos (eje X) para cada umbral. El punto (0,0) es un sistema muy restrictivo, (1,1) uno muy laxo y la diagonal equivale a decidir al azar.</p></li><li><p><em>Ejemplo:</em> El reconocimiento facial de un club: cuanto más se flexibiliza, más socios entran pero también se filtran no socios.</p></li></ul>
+<p><strong>Huella dactilar y minucias</strong></p>
+<ul><li><p><em>Definición:</em> Patrón de crestas papilares (relieves) y surcos interpapilares (depresiones). Las minucias son los puntos característicos, sobre todo terminaciones y bifurcaciones de crestas, que forman casi el 80% de los elementos que se comparan.</p></li><li><p><em>Ejemplo:</em> El sistema mejora la imagen, extrae la posición y orientación de las minucias y las compara con la plantilla.</p></li></ul>
+<p><strong>Sensores de huella</strong></p>
+<ul><li><p><em>Definición:</em> Ópticos, capacitivos, ultrasónicos, térmicos, CCD/CMOS y electromagnéticos. Los capacitivos tienen buena sensibilidad y bajo consumo pero los afecta la suciedad.</p></li><li><p><em>Ejemplo:</em> El lector de un celular suele ser capacitivo; los de alta seguridad, ultrasónicos.</p></li></ul>
+<p><strong>Geometría de cara y de mano</strong></p>
+<ul><li><p><em>Definición:</em> La facial mide distancias características (entre ojos, largo de nariz, boca-mentón) o usa eigenfaces; sufre por cambios de posición, gestos e iluminación. La de mano mide largo y ancho de dedos y palma.</p></li><li><p><em>Ejemplo:</em> Un molinete de fábrica con geometría de mano: aceptable y barato, aunque menos singular que el iris.</p></li></ul>
+<p><strong>Iris y retina</strong></p>
+<ul><li><p><em>Definición:</em> El iris es muy estable, no invasivo (basta una cámara) y muy confiable; se codifica con el IrisCode de Daugman. La retina, que mide el patrón de vasos sanguíneos, es muy confiable pero requiere un retinógrafo y contacto cercano.</p></li><li><p><em>Ejemplo:</em> Control migratorio por iris en aeropuertos.</p></li></ul>
+<p><strong>Reconocimiento de voz</strong></p>
+<ul><li><p><em>Definición:</em> Biometría dinámica que analiza la señal de voz distinguiendo sonidos sonoros (vibran las cuerdas, periodicidad o pitch) y sordos; se extraen coeficientes como LPC o MFCC y se modelan, por ejemplo, con HMM.</p></li><li><p><em>Ejemplo:</em> La banca telefónica verifica al cliente mientras dice una frase.</p></li></ul>
+<p><strong>Firma manuscrita (dinámica)</strong></p>
+<ul><li><p><em>Definición:</em> Analiza no solo la forma de la firma sino cómo se hace: presión, velocidad, ángulos de acimut e inclinación del lápiz.</p></li><li><p><em>Ejemplo:</em> Una tableta de firma en un banco detecta que una copia visualmente perfecta se trazó demasiado lento.</p></li></ul>
+<p><strong>Dinámica de tecleo (keystroke dynamics)</strong></p>
+<ul><li><p><em>Definición:</em> Biometría de comportamiento que mide la latencia (tiempo entre pulsaciones) y la duración (tiempo de cada pulsación). Su origen se remonta al telégrafo (1844). La afectan el cansancio, el ánimo, la salud, el teclado y el entorno.</p></li><li><p><em>Ejemplo:</em> Aunque un intruso tenga la contraseña, su ritmo al tipearla no coincide con el del titular.</p></li></ul>
+<h2 id="eje-5-seguridad-en-redes-y-dispositivos-routers-acl-ip">Eje 5: Seguridad en redes y dispositivos (routers, ACL, IP)</h2>
+<p><strong>Puntos de acceso y puntos vulnerables</strong></p>
+<ul><li><p><em>Definición:</em> Los puntos de acceso son las entradas de los usuarios a la red (routers de acceso, terminal servers, conexiones telefónicas); a más puntos, más riesgo. Los puntos vulnerables típicos son sistemas mal configurados, fallas de software, amenazas internas y seguridad física.</p></li><li><p><em>Ejemplo:</em> Un módem olvidado conectado a un servidor es un punto de acceso que esquiva el firewall.</p></li></ul>
+<p><strong>Firewall (cortafuegos)</strong></p>
+<ul><li><p><em>Definición:</em> Sistema (software, hardware o ambos) que impide el acceso no autorizado a una red: todo el tráfico entrante y saliente pasa por él y bloquea lo que no cumple los criterios de seguridad. La cátedra insiste: es un concepto, no una solución mágica.</p></li><li><p><em>Ejemplo:</em> Un router Cisco con ACL funcionando como primera línea de defensa frente a Internet.</p></li></ul>
+<p><strong>Router de selección (screening router)</strong></p>
+<ul><li><p><em>Definición:</em> Router capaz de seleccionar paquetes según protocolo, dirección de origen, dirección de destino y puertos; se ubica entre la red interna e Internet.</p></li><li><p><em>Ejemplo:</em> El router perimetral bloquea todo el tráfico que venga del host NAPOLEON y deja pasar el correo al puerto 25.</p></li></ul>
+<p><strong>Filtrado de paquetes</strong></p>
+<ul><li><p><em>Definición:</em> Técnica que analiza el encabezado (IP, TCP, UDP) de cada paquete y lo compara contra reglas aplicadas en orden: la primera que coincide decide; si ninguna coincide, se bloquea. Conviene evitar reglas complejas, que son difíciles de mantener, propensas a errores y bajan el rendimiento.</p></li><li><p><em>Ejemplo:</em> Regla 1 bloquea NAPOLEON, regla 2 permite entrada al puerto 25 del host de correo, regla 3 permite salida SMTP.</p></li></ul>
+<p><strong>Lo que no está expresamente permitido está prohibido (denegación implícita)</strong></p>
+<ul><li><p><em>Definición:</em> Principio del filtrado por el cual todo paquete que no coincide con ninguna regla se descarta. En Cisco equivale al deny any implícito al final de toda ACL.</p></li><li><p><em>Ejemplo:</em> Una ACL con un solo deny bloquea todo si no se agrega permit any al final.</p></li></ul>
+<p><strong>Bit ACK y la opción established</strong></p>
+<ul><li><p><em>Definición:</em> TCP es full duplex y cada segmento se confirma con ACK; las reglas deben dejar volver las respuestas. established (solo TCP) acepta paquetes con ACK o RST activados, es decir, de conexiones ya iniciadas desde adentro.</p></li><li><p><em>Ejemplo:</em> Permitir desde Internet paquetes con origen en puerto 25 y ACK = 1 deja volver las confirmaciones del correo saliente sin aceptar conexiones nuevas.</p></li></ul>
+<p><strong>Asociación completa</strong></p>
+<ul><li><p><em>Definición:</em> Quíntupla que identifica una conexión: protocolo, IP local, puerto local, IP remota y puerto remoto.</p></li><li><p><em>Ejemplo:</em> (TCP, 199.21.32.2, 1400, 196.62.132.1, 21) es una sesión FTP.</p></li></ul>
+<p><strong>ACL (Access Control List, lista de acceso)</strong></p>
+<ul><li><p><em>Definición:</em> Colección secuencial de condiciones de permiso (permit) o negación (deny) que el router evalúa en orden; la primera coincidencia define el destino del paquete, así que el orden es crítico. Cada regla lleva contadores de paquetes y bytes.</p></li><li><p><em>Ejemplo:</em> Poner permit any antes que un deny específico anula el deny.</p></li></ul>
+<p><strong>ACL estándar</strong></p>
+<ul><li><p><em>Definición:</em> Filtra solo por dirección IP de origen; se numeran del 1 al 99. Sintaxis: access-list número {permit|deny} origen wildcard [log]. Se colocan cerca del destino porque no distinguen a dónde va el paquete.</p></li><li><p><em>Ejemplo:</em> access-list 1 deny 192.168.11.0 0.0.0.255 y access-list 1 permit any, aplicada saliente hacia el servidor web.</p></li><li><p><em>Diferencia clave:</em> Estándar = solo origen (1-99, cerca del destino); extendida = origen, destino, protocolo y puertos (100-199, cerca del origen).</p></li></ul>
+<p><strong>ACL extendida</strong></p>
+<ul><li><p><em>Definición:</em> Filtra por protocolo (IP, TCP, UDP, ICMP), origen, destino y puertos con operadores (eq, neq, lt, gt, range); se numeran del 100 al 199. Si se filtra &quot;ip&quot;, abarca TCP, UDP e ICMP.</p></li><li><p><em>Ejemplo:</em> access-list 101 deny tcp host 132.124.23.55 199.245.180.0 0.0.0.255 eq 25 rechaza SMTP de ese host hacia la red.</p></li></ul>
+<p><strong>ACL con nombre</strong></p>
+<ul><li><p><em>Definición:</em> ACL estándar o extendida identificada por un nombre en vez de un número, creada con ip access-list {standard|extended} NOMBRE.</p></li><li><p><em>Ejemplo:</em> ip access-list extended HTTP_ONLY con permit tcp 172.22.34.96 0.0.0.15 host 172.22.34.62 eq www.</p></li></ul>
+<p><strong>Máscara wildcard (comodín)</strong></p>
+<ul><li><p><em>Definición:</em> Máscara de 32 bits en la que un 0 significa &quot;comparar este bit&quot; y un 1 &quot;ignorarlo&quot;; es el inverso de la máscara de subred (255.255.255.255 menos la máscara).</p></li><li><p><em>Ejemplo:</em> Para la red /27 (255.255.255.224) la wildcard es 0.0.0.31.</p></li><li><p><em>Diferencia clave:</em> En la máscara de subred el 1 marca la parte de red; en la wildcard el 0 marca lo que debe coincidir.</p></li></ul>
+<p><strong>Palabras clave host, any, log, remark</strong></p>
+<ul><li><p><em>Definición:</em> host equivale a wildcard 0.0.0.0 (un solo equipo); any equivale a 0.0.0.0 255.255.255.255 (cualquiera); log registra las coincidencias; remark agrega comentarios.</p></li><li><p><em>Ejemplo:</em> access-list 1 deny host 198.228.20.86 seguida de access-list 1 permit any.</p></li></ul>
+<p><strong>ip access-group (aplicación in / out)</strong></p>
+<ul><li><p><em>Definición:</em> Comando de interfaz que aplica una ACL al tráfico entrante (in, al llegar al router) o saliente (out, al salir). Sin aplicarla a una interfaz, la ACL no filtra nada.</p></li><li><p><em>Ejemplo:</em> interface GigabitEthernet0/0 e ip access-group 100 in.</p></li></ul>
+<p><strong>Suplantación de dirección (IP spoofing) y anti-spoofing</strong></p>
+<ul><li><p><em>Definición:</em> El spoofing falsifica la IP de origen para hacerse pasar por un host confiable o esconder al atacante. El anti-spoofing descarta, con ACL de entrada, paquetes cuyo origen no puede llegar legítimamente por esa interfaz, además de orígenes broadcast, multicast, loopback y 0.0.0.0, en ambas direcciones.</p></li><li><p><em>Ejemplo:</em> Un paquete que llega desde Internet con origen 135.12.10.201 (una IP interna) se descarta en la interfaz externa.</p></li></ul>
+<p><strong>Broadcast dirigido y ataque Smurf</strong></p>
+<ul><li><p><em>Definición:</em> El broadcast dirigido es un paquete enviado a la dirección de broadcast de una subred remota. El ataque Smurf envía ICMP echo request a esa dirección con origen falsificado (la víctima), y todos los hosts responden a la víctima. Se mitiga con no ip directed-broadcast.</p></li><li><p><em>Ejemplo:</em> 200 hosts de una subred responden al mismo tiempo a un servidor que nunca hizo ping.</p></li></ul>
+<p><strong>Contraseñas del router Cisco (consola, AUX, VTY, enable secret)</strong></p>
+<ul><li><p><em>Definición:</em> Las de línea controlan quién inicia sesión (consola, auxiliar, terminales virtuales VTY por Telnet o SSH); enable secret protege el modo EXEC privilegiado, donde se reconfigura el equipo. service password-encryption evita que se lean en claro en la configuración.</p></li><li><p><em>Ejemplo:</em> Sin enable secret, quien entra por VTY puede pasar al modo privilegiado y borrar las ACL.</p></li></ul>
+<p><strong>Modo EXEC vs. EXEC privilegiado</strong></p>
+<ul><li><p><em>Definición:</em> EXEC (router&gt;) solo permite comandos básicos no destructivos; EXEC privilegiado o modo habilitar (router#) permite reconfigurar el router.</p></li><li><p><em>Ejemplo:</em> Con enable se pasa de router&gt; a router#.</p></li></ul>
+<p><strong>Memorias del router (RAM, NVRAM, Flash, ROM)</strong></p>
+<ul><li><p><em>Definición:</em> RAM guarda la configuración en ejecución, tablas de ruteo y buffers; NVRAM la configuración de inicio; Flash la imagen del IOS; ROM una configuración mínima de arranque.</p></li><li><p><em>Ejemplo:</em> Si no se guarda la configuración en NVRAM, al reiniciar se pierden las ACL nuevas.</p></li></ul>
+<p><strong>IOS (Internetwork Operating System)</strong></p>
+<ul><li><p><em>Definición:</em> Sistema operativo de los routers Cisco, diseñado para rutear a alta velocidad; incluye ACL, intercepción TCP, AAA, logging, QoS y cifrado.</p></li><li><p><em>Ejemplo:</em> Actualizar el IOS en Flash corrige vulnerabilidades conocidas del router.</p></li></ul>
+<p><strong>AAA, TACACS+ y RADIUS</strong></p>
+<ul><li><p><em>Definición:</em> AAA es Autenticación, Autorización y Contabilidad (accounting). TACACS+ y RADIUS son protocolos de servidores centralizados de autenticación donde conviene guardar las credenciales de los routers y enviar los logs AAA.</p></li><li><p><em>Ejemplo:</em> Un administrador que deja la empresa se da de baja una sola vez en el servidor RADIUS y pierde acceso a todos los routers.</p></li></ul>
+<p><strong>Ataque a las líneas VTY, access-class y exec-timeout</strong></p>
+<ul><li><p><em>Definición:</em> Como el router tiene pocas VTY (usualmente cinco), un atacante puede ocuparlas todas y negar el acceso al administrador. Se mitiga restringiendo la última VTY a una estación de gestión con ip access-class y cerrando sesiones ociosas con exec-timeout.</p></li><li><p><em>Ejemplo:</em> La VTY 4 solo acepta conexiones desde la PC del administrador.</p></li></ul>
+<p><strong>SNMP y HTTP de gestión</strong></p>
+<ul><li><p><em>Definición:</em> Protocolos de administración remota. SNMPv1 autentica con una &quot;cadena común&quot; débil y HTTP manda la contraseña prácticamente en claro; lo más seguro es deshabilitarlos o restringirlos con ACL y usar SSH o IPSec.</p></li><li><p><em>Ejemplo:</em> Un sniffer captura la cadena común &quot;public&quot; y el atacante lee toda la configuración.</p></li></ul>
+<p><strong>Logging del router (AAA, SNMP traps, syslog, buffer)</strong></p>
+<ul><li><p><em>Definición:</em> Registro de eventos de seguridad: cambios de interfaz y configuración, violaciones de ACL e intentos de intrusión. Se envía a consola, servidor syslog, terminales o un buffer en RAM (que se pierde al apagar). log-input agrega interfaz y MAC de origen.</p></li><li><p><em>Ejemplo:</em> Un pico de denegaciones en la ACL de entrada registrado en syslog delata un escaneo de puertos.</p></li></ul>
+<p><strong>Dirección IP y direccionamiento por clases (classful)</strong></p>
+<ul><li><p><em>Definición:</em> IPv4 usa 32 bits divididos en prefijo de red y número de host. Clase A (/8, primer bit 0), B (/16, bits 10) y C (/24, bits 110). Se restan 2 hosts por red: la dirección de red (todos 0) y el broadcast (todos 1).</p></li><li><p><em>Ejemplo:</em> Una clase C admite 254 hosts; 127.0.0.0/8 está reservada para loopback.</p></li></ul>
+<p><strong>Máscara de subred y subnetting</strong></p>
+<ul><li><p><em>Definición:</em> Divide el campo de host en subred + host, creando un prefijo de red extendido que el router usa para saber qué parte es red.</p></li><li><p><em>Ejemplo:</em> 172.22.34.64/27 (255.255.255.224) da subredes de 30 hosts útiles.</p></li></ul>
+<p><strong>VLSM (Variable Length Subnet Mask)</strong></p>
+<ul><li><p><em>Definición:</em> Uso de máscaras de distinta longitud dentro de una misma red para asignar a cada subred el tamaño justo, aplicando el subnetting de forma recursiva.</p></li><li><p><em>Ejemplo:</em> Un /30 para un enlace serie entre routers (2 hosts) y un /24 para una LAN de 200 equipos.</p></li></ul>
+<p><strong>CIDR (Classless Inter-Domain Routing) y agregación de rutas</strong></p>
+<ul><li><p><em>Definición:</em> Elimina las clases y usa prefijos de cualquier longitud (/n). Permite asignar bloques justos y resumir muchas redes en una sola ruta, conteniendo el agotamiento de IPv4 y el crecimiento de las tablas de ruteo. El router elige siempre la coincidencia más larga.</p></li><li><p><em>Ejemplo:</em> 200.56.168.0/21 agrupa ocho redes /24 en una sola entrada de la tabla.</p></li></ul>
+<h2 id="eje-6-ataques-de-red-y-análisis-de-tráfico-wireshark">Eje 6: Ataques de red y análisis de tráfico (Wireshark)</h2>
+<p><strong>Análisis de tráfico / analizador de protocolos (sniffer)</strong></p>
+<ul><li><p><em>Definición:</em> Captura y decodificación de los paquetes que circulan por la red para detectar, analizar y correlacionar problemas o amenazas. El mismo software sirve al administrador (diagnóstico) y al atacante (robo de credenciales).</p></li><li><p><em>Ejemplo:</em> Un sniffer instalado en un servidor comprometido roba contraseñas de Telnet y cadenas SNMP.</p></li></ul>
+<p><strong>Wireshark (antes Ethereal) y Tshark</strong></p>
+<ul><li><p><em>Definición:</em> Analizador de protocolos open source que desglosa por capas cada paquete y entiende más de 1100 protocolos; Tshark es su versión de línea de comandos.</p></li><li><p><em>Ejemplo:</em> Se abre una captura .pcap hecha con tcpdump para buscar el origen de una caída de rendimiento.</p></li></ul>
+<p><strong>Dónde capturar: hub, port mirroring (SPAN), modo bridge, ARP spoof y captura remota</strong></p>
+<ul><li><p><em>Definición:</em> En una red con switches solo se ve el tráfico propio, así que hay que ubicar el analizador: con un hub (repite todo a todos), con port mirroring o SPAN/VACL (el switch copia el tráfico de un puerto a otro), en modo bridge (el equipo se intercala en el enlace), con ARP spoof (ofensivo, solo en entornos no críticos) o remotamente con RPCAP o tcpdump sobre SSH.</p></li><li><p><em>Ejemplo:</em> Se configura SPAN en el switch Cisco para copiar el puerto del servidor web al puerto de la notebook de análisis.</p></li></ul>
+<p><strong>Filtros de captura vs. filtros de visualización</strong></p>
+<ul><li><p><em>Definición:</em> Los de captura usan sintaxis de libpcap (como tcpdump o Snort) y deciden qué se guarda; los de visualización usan la sintaxis propia de Wireshark y filtran lo ya capturado.</p></li><li><p><em>Ejemplo:</em> Captura: host 192.168.1.10. Visualización: bootp.option.value == 05 para ver solo respuestas DHCP ACK.</p></li><li><p><em>Diferencia clave:</em> El de captura descarta para siempre lo que no coincide; el de visualización solo lo oculta.</p></li></ul>
+<p><strong>Follow TCP Stream</strong></p>
+<ul><li><p><em>Definición:</em> Función de Wireshark que reconstruye y muestra el contenido completo de una conexión TCP en el orden de la aplicación.</p></li><li><p><em>Ejemplo:</em> Reconstruir la sesión HTTP en la que un equipo infectado descargó un ejecutable, para guardarlo y analizarlo en VirusTotal.</p></li></ul>
+<p><strong>Expert Infos</strong></p>
+<ul><li><p><em>Definición:</em> Registro de anomalías que Wireshark detecta automáticamente en una captura (retransmisiones, errores, advertencias), clasificado por severidad.</p></li><li><p><em>Ejemplo:</em> Muchas advertencias de &quot;previous segment lost&quot; orientan a un problema de enlace en vez de a un ataque.</p></li></ul>
+<p><strong>ARP spoofing (envenenamiento ARP)</strong></p>
+<ul><li><p><em>Definición:</em> El atacante envía respuestas ARP falsas para asociar su MAC con la IP de otro equipo (normalmente el gateway) y así recibir su tráfico: es un man-in-the-middle en la LAN.</p></li><li><p><em>Ejemplo:</em> Con Ettercap el atacante se hace pasar por el router e inyecta un iframe malicioso en cada página que abre la víctima.</p></li></ul>
+<p><strong>Mitigación de ARP spoof: Arpwatch, Snort y DAI</strong></p>
+<ul><li><p><em>Definición:</em> Arpwatch alerta cuando cambia una asociación IP/MAC; el preprocesador ARP de Snort detecta sobrescrituras de caché; en el switch, Dynamic ARP Inspection (DAI) junto con DHCP Snooping descarta ARP que no coincide con las asignaciones legítimas. También sirven entradas ARP estáticas.</p></li><li><p><em>Ejemplo:</em> Arpwatch envía un mail: &quot;la MAC de 192.168.1.1 cambió&quot;.</p></li></ul>
+<p><strong>Man-in-the-middle (MITM, hombre en el medio)</strong></p>
+<ul><li><p><em>Definición:</em> Ataque en el que el adversario se intercala entre dos partes que creen comunicarse directamente, pudiendo leer y modificar el tráfico.</p></li><li><p><em>Ejemplo:</em> Un Diffie-Hellman sin autenticación: el atacante acuerda una clave con cada lado y reenvía todo.</p></li></ul>
+<p><strong>Tabla CAM y MAC flooding (port flooding)</strong></p>
+<ul><li><p><em>Definición:</em> El switch guarda en su tabla CAM qué MAC está en cada puerto. El MAC flooding la llena con miles de MAC falsas; en switches sin CAM virtualizada, el switch pasa a actuar como hub y reenvía todo a todos los puertos.</p></li><li><p><em>Ejemplo:</em> Con macof el atacante satura el switch y luego captura todo el tráfico del piso.</p></li></ul>
+<p><strong>Port security</strong></p>
+<ul><li><p><em>Definición:</em> Función de switches de gama media/alta que limita el número de MAC por puerto (y puede fijarlas), junto con protección contra unicast flooding y tiempo de expiración (aging) de la CAM.</p></li><li><p><em>Ejemplo:</em> Si en el puerto de un usuario aparece una segunda MAC, el puerto se bloquea.</p></li></ul>
+<p><strong>DoS y DDoS (denegación de servicio distribuida)</strong></p>
+<ul><li><p><em>Definición:</em> Ataques contra la disponibilidad que agotan los recursos de un servicio; el DDoS los lanza desde muchos equipos a la vez, normalmente una botnet. Contenerlos es difícil: lo más acertado ante volúmenes grandes es contactar al ISP.</p></li><li><p><em>Ejemplo:</em> Anonymous usó LOIC y HOIC contra PayPal y Amazon; en 2016 un DDoS se hizo con una botnet de dispositivos IoT inseguros.</p></li></ul>
+<p><strong>SYN flood y SYN cookies</strong></p>
+<ul><li><p><em>Definición:</em> El atacante envía miles de SYN sin completar el three-way handshake; cada conexión a medias reserva un TCB en memoria hasta agotarla. Las SYN cookies (tcp_syncookies) codifican la conexión en el número de secuencia del SYN-ACK para no guardar estado.</p></li><li><p><em>Ejemplo:</em> sysctl -w net.ipv4.tcp_syncookies=1 en el servidor web atacado.</p></li></ul>
+<p><strong>rp_filter / Unicast RPF</strong></p>
+<ul><li><p><em>Definición:</em> Verificación de ruta inversa: el equipo descarta paquetes cuyo origen no sería alcanzable por la misma interfaz por la que llegaron, lo que detecta IP spoofing.</p></li><li><p><em>Ejemplo:</em> sysctl -w net.ipv4.conf.all.rp_filter=1 en Linux; en Cisco, Unicast RPF.</p></li></ul>
+<p><strong>Botnet (red zombi)</strong></p>
+<ul><li><p><em>Definición:</em> Conjunto de equipos infectados controlados a distancia por un atacante para lanzar DDoS, spam u otros ataques.</p></li><li><p><em>Ejemplo:</em> Por eso es difícil rastrear el origen de un ataque: la IP visible es la de un zombi.</p></li></ul>
+<p><strong>DHCP spoofing (servidor DHCP falso)</strong></p>
+<ul><li><p><em>Definición:</em> El atacante responde a los DHCP DISCOVER antes que el servidor legítimo y entrega su propia IP como gateway o DNS, quedando como man-in-the-middle.</p></li><li><p><em>Ejemplo:</em> Las víctimas resuelven el dominio del banco contra el DNS del atacante.</p></li></ul>
+<p><strong>DHCP exhaustion (agotamiento DHCP)</strong></p>
+<ul><li><p><em>Definición:</em> Inundación de DHCP DISCOVER con MAC aleatorias para consumir todo el rango de direcciones del servidor legítimo, que luego no puede atender a los equipos reales.</p></li><li><p><em>Ejemplo:</em> Los usuarios que llegan a la oficina no obtienen IP.</p></li></ul>
+<p><strong>DHCP Snooping</strong></p>
+<ul><li><p><em>Definición:</em> Función del switch que solo acepta respuestas DHCP en puertos marcados como confiables (donde está el servidor legítimo) y limita la tasa de DISCOVER; mitiga DHCP spoofing y exhaustion. Una alternativa básica es una ACL que impida enviar UDP con puerto origen 67 desde puertos de usuario.</p></li><li><p><em>Ejemplo:</em> Un router hogareño enchufado por error en la LAN deja de repartir IP falsas.</p></li></ul>
+<p><strong>DNS spoofing</strong></p>
+<ul><li><p><em>Definición:</em> Falsificación de respuestas DNS para que un nombre resuelva a una IP controlada por el atacante; suele combinarse con ARP o DHCP spoof.</p></li><li><p><em>Ejemplo:</em> La víctima escribe la URL correcta de su banco y llega a una copia (relacionado con el pharming).</p></li></ul>
+<p><strong>VLAN hopping: suplantación de switch y doble etiquetado</strong></p>
+<ul><li><p><em>Definición:</em> Ataques para saltar a una VLAN ajena. En la suplantación de switch el atacante negocia un trunk con tramas DTP (802.1Q/ISL) y recibe todas las VLAN. En el doble etiquetado envía tramas con dos etiquetas 802.1Q: el primer switch quita la externa (la VLAN nativa) y el segundo reenvía según la interna; solo funciona si el atacante está en la VLAN nativa del trunk.</p></li><li><p><em>Ejemplo:</em> Un usuario de la VLAN de invitados llega a la VLAN de servidores.</p></li></ul>
+<p><strong>Mitigación de VLAN hopping</strong></p>
+<ul><li><p><em>Definición:</em> Configurar los puertos de usuario como access y con DTP desactivado (no negociar trunk), y no usar como VLAN nativa de los trunks la misma VLAN que los puertos de acceso.</p></li><li><p><em>Ejemplo:</em> La VLAN nativa de los trunks es la 999, que no tiene ningún usuario.</p></li></ul>
+<p><strong>Snort (IDS)</strong></p>
+<ul><li><p><em>Definición:</em> Sistema de detección de intrusos de red open source que analiza el tráfico contra reglas y preprocesadores, y genera alertas. Puede convertir capturas y trabajar junto a Wireshark.</p></li><li><p><em>Ejemplo:</em> El preprocesador ARP de Snort alerta &quot;ARP cache overwrite&quot; ante un envenenamiento.</p></li></ul>
+<p><strong>IDS vs. IPS</strong></p>
+<ul><li><p><em>Definición:</em> El IDS (Intrusion Detection System) detecta y alerta sobre actividad sospechosa; el IPS (Intrusion Prevention System) además la bloquea en línea.</p></li><li><p><em>Ejemplo:</em> Snort en modo pasivo es IDS; colocado en línea descartando paquetes, actúa como IPS.</p></li><li><p><em>Diferencia clave:</em> IDS = alarma; IPS = alarma más barrera.</p></li></ul>
+<p><strong>Análisis de malware con capturas</strong></p>
+<ul><li><p><em>Definición:</em> Uso del tráfico capturado para identificar conexiones de un equipo infectado (descargas, comunicación con su servidor de control) y extraer el binario. Se mitiga manteniendo todo actualizado y concientizando sobre adjuntos, enlaces y P2P.</p></li><li><p><em>Ejemplo:</em> Follow TCP Stream sobre una descarga sospechosa, se guarda en RAW y se sube a VirusTotal.</p></li></ul>
+<h2 id="eje-7-hacking-ético-y-pentesting">Eje 7: Hacking ético y pentesting</h2>
+<p><strong>Hacking ético</strong></p>
+<ul><li><p><em>Definición:</em> Uso de las herramientas y técnicas de un atacante, con autorización, para atacar sistemas propios, encontrar vulnerabilidades y entregar un informe con su corrección.</p></li><li><p><em>Ejemplo:</em> Una empresa contrata un equipo para intentar entrar a su web antes de lanzarla.</p></li><li><p><em>Diferencia clave:</em> El hacker ético tiene <em>permiso</em> y entrega un informe; el atacante no. Escanear hosts sin autorización es ilegal.</p></li></ul>
+<p><strong>Hacking ético vs. auditoría</strong></p>
+<ul><li><p><em>Definición:</em> La auditoría valida que existan controles y certifica que se cumplan los procedimientos; el hacking ético se enfoca en las vulnerabilidades y suele ser menos estructurado.</p></li><li><p><em>Ejemplo:</em> La auditoría verifica que haya política de contraseñas; el pentester prueba si puede romperlas.</p></li></ul>
+<p><strong>Tareas del hacker ético</strong></p>
+<ul><li><p><em>Definición:</em> Conocer al atacante, realizar tests de intrusión, verificar la seguridad, buscar vulnerabilidades y evaluar el riesgo. Su dificultad: el atacante tiene tiempo ilimitado y le basta una falla; el defensor tiene tiempo limitado y debe cubrir todas, aun las desconocidas.</p></li><li><p><em>Ejemplo:</em> Un parche olvidado en un solo servidor alcanza para que el atacante entre.</p></li></ul>
+<p><strong>Análisis de vulnerabilidades</strong></p>
+<ul><li><p><em>Definición:</em> Proceso de identificar activos, amenazas, vulnerabilidades y riesgo, aplicando técnicas de seguridad interna, perimetral y wireless, con herramientas como Nessus, OWASP-ZAP, IPS y firewalls, y bases como NVD (NIST) y Exploit-DB.</p></li><li><p><em>Ejemplo:</em> Nessus reporta que el servidor FTP corre una versión con CVE publicado y exploit disponible en Exploit-DB.</p></li></ul>
+<p><strong>Pentest (test de intrusión)</strong></p>
+<ul><li><p><em>Definición:</em> Prueba controlada que simula un ataque real sobre seguridad física y lógica, comunicaciones, Internet, wireless y capacitación del personal (según OSSTMM), dentro de objetivos y plazos pactados.</p></li><li><p><em>Ejemplo:</em> El pentester logra credenciales por phishing simulado y desde ahí accede a la base de datos.</p></li></ul>
+<p><strong>Caja negra, caja gris y caja blanca (blind/blackbox, graybox, whitebox)</strong></p>
+<ul><li><p><em>Definición:</em> Caja negra: el pentester no tiene información del objetivo (el cliente sabe qué test y cuándo). Caja gris: conoce información parcial elegida por el cliente. Caja blanca: conoce el objetivo y el cliente conoce tareas, cómo y cuándo.</p></li><li><p><em>Ejemplo:</em> Para simular a un atacante externo se hace caja negra; para revisar a fondo una aplicación propia, caja blanca con el código fuente.</p></li></ul>
+<p><strong>OSSTMM (Open Source Security Testing Methodology Manual)</strong></p>
+<ul><li><p><em>Definición:</em> Metodología abierta de pruebas de seguridad que define qué áreas debe cubrir un test de intrusión.</p></li><li><p><em>Ejemplo:</em> El informe de pentest organiza los hallazgos según los canales de OSSTMM.</p></li></ul>
+<p><strong>Fases del trabajo de campo del pentest</strong></p>
+<ul><li><p><em>Definición:</em> 1) Reconocimiento superficial (footprinting): rangos IP, hosts vivos, DNS, whois, presencia en Internet, ingeniería social. 2) Reconocimiento en profundidad (fingerprinting): sistemas operativos, servicios, puertos, dispositivos. 3) Ataque o intrusión. 4) Evidencias del acceso (capturar o sembrar un trofeo). 5) Borrado de rastros. 6) Informe técnico e informe ejecutivo con plan de acción.</p></li><li><p><em>Ejemplo:</em> Con whois y nslookup se arma el mapa; con Nmap se detecta un Apache viejo; con Metasploit se explota; se deja un archivo &quot;trofeo&quot; como prueba.</p></li></ul>
+<p><strong>Footprinting vs. fingerprinting</strong></p>
+<ul><li><p><em>Definición:</em> Footprinting es el reconocimiento superficial y mayormente pasivo de la presencia del objetivo; fingerprinting es la identificación activa de sistemas operativos, versiones y servicios concretos.</p></li><li><p><em>Ejemplo:</em> Buscar empleados en Google es footprinting; nmap -O para saber que el host corre Linux es fingerprinting.</p></li></ul>
+<p><strong>Escaneo de puertos y stealth scan (SYN scan)</strong></p>
+<ul><li><p><em>Definición:</em> El escaneo de puertos determina qué servicios escuchan en un host. El stealth scan envía un SYN y no completa el three-way handshake: si recibe SYN/ACK el puerto está abierto, si recibe RST está cerrado; al no completar la conexión deja menos rastro.</p></li><li><p><em>Ejemplo:</em> nmap -sS -T4 objetivo.</p></li></ul>
+<p><strong>Exploit</strong></p>
+<ul><li><p><em>Definición:</em> Código o técnica que aprovecha una vulnerabilidad concreta para tomar control o provocar un efecto no autorizado.</p></li><li><p><em>Ejemplo:</em> Un módulo de Metasploit que explota un buffer overflow en un servicio FTP.</p></li></ul>
+<p><strong>Escalada de privilegios</strong></p>
+<ul><li><p><em>Definición:</em> Paso de un usuario común a privilegios mayores (administrador o root) explotando configuraciones inadecuadas o fallas.</p></li><li><p><em>Ejemplo:</em> unix-privesc-check encuentra un archivo de configuración escribible por cualquier usuario que corre como root.</p></li></ul>
+<p><strong>Ingeniería social</strong></p>
+<ul><li><p><em>Definición:</em> Manipulación de personas para que revelen información o hagan acciones que comprometen la seguridad. Explota curiosidad, cortesía, codicia, credulidad y timidez; se dirige a una organización, un grupo o un empleado, haciéndose pasar por amigo, autoridad o colega, cara a cara, por teléfono, por mail o por intermediarios.</p></li><li><p><em>Ejemplo:</em> Un falso técnico de soporte llama al help desk y pide un cambio de contraseña &quot;urgente&quot;.</p></li></ul>
+<p><strong>Formas de la ingeniería social (directa, indirecta, trampa, invasiva)</strong></p>
+<ul><li><p><em>Definición:</em> Directa (pedir que firme una encuesta), indirecta (involucrar a un tercero), trampa (dejar un CD o USB infectado) e invasiva (entrar al recinto e instalar un keylogger).</p></li><li><p><em>Ejemplo:</em> Un pendrive &quot;olvidado&quot; en el estacionamiento con el rótulo &quot;Sueldos 2025&quot;.</p></li></ul>
+<p><strong>Dumpster diving</strong></p>
+<ul><li><p><em>Definición:</em> Búsqueda de información en la basura de la organización (papeles, discos, anotaciones).</p></li><li><p><em>Ejemplo:</em> Un organigrama tirado sin triturar le da al atacante nombres e internos para llamar.</p></li></ul>
+<p><strong>Kali Linux</strong></p>
+<ul><li><p><em>Definición:</em> Distribución basada en Debian (sucesora de BackTrack, de Offensive Security) para auditoría de seguridad, pentesting, forense e ingeniería inversa. Funciona instalada o como live USB, con persistencia opcional y un modo forense que no altera los discos.</p></li><li><p><em>Ejemplo:</em> Arrancar en modo forense para examinar una notebook sin montar automáticamente sus discos.</p></li></ul>
+<p><strong>Herramientas de reconocimiento: Netdiscover, Recon-ng, Dmitry, Nmap/Zenmap</strong></p>
+<ul><li><p><em>Definición:</em> Netdiscover descubre hosts por ARP (activo o pasivo); Recon-ng hace reconocimiento web con módulos (por ejemplo whois_pocs, google_site); Dmitry hace whois, subdominios, mails y puertos; Nmap (Zenmap es su interfaz gráfica) detecta hosts, servicios y sistemas operativos.</p></li><li><p><em>Ejemplo:</em> recon-ng con whois_pocs obtiene los contactos registrados de un dominio.</p></li></ul>
+<p><strong>Nikto</strong></p>
+<ul><li><p><em>Definición:</em> Escáner de servidores web que busca archivos peligrosos, versiones obsoletas, configuraciones por defecto e inyecciones; no es sigiloso y queda muy visible en un IDS.</p></li><li><p><em>Ejemplo:</em> nikto -host objetivo -Tuning 1 busca archivos interesantes vistos en logs.</p></li></ul>
+<p><strong>OWASP-ZAP</strong></p>
+<ul><li><p><em>Definición:</em> Herramienta de análisis de aplicaciones web que recorre el sitio (modo automático) o actúa como proxy local (por ejemplo, puerto 8080) para interceptar, modificar y reenviar peticiones y reportar alertas.</p></li><li><p><em>Ejemplo:</em> Se navega el sitio a través de ZAP y luego se lanza el ataque sobre los formularios descubiertos.</p></li></ul>
+<p><strong>SQL Injection y sqlmap</strong></p>
+<ul><li><p><em>Definición:</em> Vulnerabilidad por falta de validación de entrada que permite inyectar sentencias SQL en las consultas de la aplicación. sqlmap la detecta y explota automáticamente para listar bases, tablas y ejecutar consultas.</p></li><li><p><em>Ejemplo:</em> sqlmap -u &quot;http://sitio/?p=1&quot; --dbs devuelve los nombres de las bases del servidor.</p></li></ul>
+<p><strong>Cross-Site Scripting (XSS)</strong></p>
+<ul><li><p><em>Definición:</em> Vulnerabilidad que permite inyectar código JavaScript malicioso en páginas que ven otros usuarios.</p></li><li><p><em>Ejemplo:</em> Un comentario con un script roba la cookie de sesión de cada visitante.</p></li></ul>
+<p><strong>Buffer overflow (desbordamiento de búfer)</strong></p>
+<ul><li><p><em>Definición:</em> Escritura de más datos de los que caben en un búfer, que pisa memoria adyacente y puede permitir ejecutar código del atacante.</p></li><li><p><em>Ejemplo:</em> Un nombre de usuario de 5000 caracteres que cuelga un servicio vulnerable.</p></li></ul>
+<p><strong>Ataques de contraseñas (diccionario, fuerza bruta, online/offline) y John the Ripper</strong></p>
+<ul><li><p><em>Definición:</em> El ataque de diccionario prueba palabras de una lista; el de fuerza bruta, todas las combinaciones; el online prueba contra el servicio y el offline contra hashes robados. John the Ripper (Johnny es su interfaz) recupera contraseñas desde hashes (DES, MD5, Blowfish, LM, etc.); su modo single prueba el usuario, el nombre real y combinaciones.</p></li><li><p><em>Ejemplo:</em> Hydra prueba contraseñas contra SSH (online); John crackea un archivo de hashes ya obtenido (offline).</p></li></ul>
+<p><strong>Malware: virus, gusano, troyano, spyware, adware, rootkit, ransomware</strong></p>
+<ul><li><p><em>Definición:</em> Software malicioso. Virus: ejecutable que se reproduce y daña sin consentimiento. Gusano: se propaga solo a muchos equipos. Troyano: se hace pasar por un programa legítimo (puede tomar cámara y micrófono). Spyware: recopila y envía información (a menudo keyloggers). Adware: recolecta datos y muestra publicidad. Rootkit: obtiene acceso total y se oculta. Ransomware: bloquea o cifra y pide rescate.</p></li><li><p><em>Ejemplo:</em> Un ransomware cifra el disco y muestra un pedido de pago en criptomonedas.</p></li><li><p><em>Diferencia clave:</em> El virus necesita un huésped y la acción del usuario; el gusano se propaga solo.</p></li></ul>
+<p><strong>Phishing y pharming</strong></p>
+<ul><li><p><em>Definición:</em> El phishing envía mensajes engañosos que simulan ser genuinos para robar datos; el pharming redirige al usuario a un sitio fraudulento aunque escriba la dirección correcta (manipulando DNS o el archivo hosts).</p></li><li><p><em>Ejemplo:</em> El caso de la AEAT: correos masivos que imitaban a la agencia tributaria española y pedían la tarjeta para una &quot;deducción&quot;.</p></li><li><p><em>Diferencia clave:</em> En phishing el usuario hace clic en un enlace falso; en pharming lo desvían sin que haga nada distinto.</p></li></ul>
+<p><strong>Perfil del hacker y motivaciones</strong></p>
+<ul><li><p><em>Definición:</em> Tipos: vieja escuela, wannabe, profesionales, script kiddies y defacers. Motivos: curiosidad, desafío, trofeo, dinero, razones políticas o religiosas. Se valen de errores en aplicaciones, errores humanos (el mayor riesgo) y vulnerabilidades de los sistemas.</p></li><li><p><em>Ejemplo:</em> Un script kiddie lanza herramientas ajenas sin entenderlas; un defacer cambia la portada de una web.</p></li></ul>
+<p><strong>Deep web y Tor (The Onion Router)</strong></p>
+<ul><li><p><em>Definición:</em> La deep web es contenido no indexado por buscadores (dinámico, protegido o excluido de robots). Tor anonimiza la navegación cifrando en capas y pasando el tráfico por al menos tres relays de una red de miles, con rutas que cambian.</p></li><li><p><em>Ejemplo:</em> Un periodista usa Tor para evitar la censura; también se usa para foros de herramientas de ataque.</p></li></ul>
+<p><strong>Riesgos de IoT</strong></p>
+<ul><li><p><em>Definición:</em> Dispositivos conectados con seguridad débil que comparten datos sensibles (médicos, cámaras, alarmas, vehículos) y pueden reclutarse en botnets.</p></li><li><p><em>Ejemplo:</em> El DDoS del 21 de octubre de 2016 se hizo con cámaras y routers IoT infectados.</p></li></ul>
+<p><strong>Plan de contingencia</strong></p>
+<ul><li><p><em>Definición:</em> Conjunto de tareas que se siguen ante desastres naturales, ataques terroristas o ciberataques para restaurar los sistemas de misión crítica y devolver la disponibilidad lo antes posible.</p></li><li><p><em>Ejemplo:</em> Tras un ransomware se levantan los servicios desde el backup externo según el orden de prioridad del plan.</p></li></ul>
+<h2 id="eje-8-delitos-informáticos-y-análisis-forense">Eje 8: Delitos informáticos y análisis forense</h2>
+<p><strong>Delito informático</strong></p>
+<ul><li><p><em>Definición:</em> Acción u omisión típica, dolosa o imprudente, penada por la ley, que se comete usando sistemas informáticos o contra ellos (datos, programas, comunicaciones). En Latinoamérica los menos sancionados son el abuso de dispositivos, la falsedad y el fraude informático.</p></li><li><p><em>Ejemplo:</em> Transferir fondos ajenos manipulando el home banking es estafa informática.</p></li></ul>
+<p><strong>Problema de jurisdicción (legislación internacional)</strong></p>
+<ul><li><p><em>Definición:</em> El delincuente puede estar en un país A, usar recursos de un país B y atacar a un país C, lo que complica qué ley aplica y cómo perseguirlo.</p></li><li><p><em>Ejemplo:</em> La web que vendía votos de ausentes en EE.UU. se mudó a Alemania, donde el hecho no era perseguible.</p></li></ul>
+<p><strong>Atribución de un ataque</strong></p>
+<ul><li><p><em>Definición:</em> Determinar de dónde viene un ataque y quién lo hizo es difícil porque la IP puede ser falsa o venir de una botnet; la estructura del software y su propósito dan pistas sobre el autor.</p></li><li><p><em>Ejemplo:</em> Un malware con comentarios en un idioma y compilado en cierto huso horario orienta la investigación.</p></li></ul>
+<p><strong>Ciberespionaje y ataques a SCADA</strong></p>
+<ul><li><p><em>Definición:</em> El ciberespionaje es la obtención encubierta de información de gobiernos o empresas; SCADA son los sistemas de control industrial (energía, agua), cuyos ataques crecieron de 91.600 en 2012 a 675.100 en 2014.</p></li><li><p><em>Ejemplo:</em> Un troyano que extrae planos de una empresa energética durante meses.</p></li></ul>
+<p><strong>Incidente de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> Cualquier acción fuera de la ley o no autorizada en la que está involucrado un sistema de la organización. Se clasifica en accesos no autorizados, código malicioso, denegación de servicio, phishing, recogida de información y otros.</p></li><li><p><em>Ejemplo:</em> La fuga de una base de clientes por un empleado es un incidente aunque no haya hackeo externo.</p></li></ul>
+<p><strong>Metodología de gestión de un incidente</strong></p>
+<ul><li><p><em>Definición:</em> Seis fases: 1) preparación y prevención (incluye plan de continuidad de negocio), 2) detección y clasificación, 3) respuesta inicial, 4) formulación de la estrategia de respuesta, 5) investigación (adquisición de datos y análisis forense) y 6) redacción del informe.</p></li><li><p><em>Ejemplo:</em> Si atacaron la web corporativa: reparar, monitorear e investigar en línea. Si robaron información: clonar, investigar, informar, registrar y denunciar.</p></li></ul>
+<p><strong>Informática forense (análisis forense)</strong></p>
+<ul><li><p><em>Definición:</em> Aplicación de técnicas científicas y analíticas para identificar, preservar, analizar y presentar evidencia digital de modo que sea válida en un proceso legal. Permite reconstruir quién, desde dónde, cómo, cuándo y qué hizo un intruso.</p></li><li><p><em>Ejemplo:</em> Reconstruir cómo un atacante explotó wu-ftpd en un servidor Red Hat e instaló un rootkit.</p></li></ul>
+<p><strong>Fases forenses de la cátedra: identificar, preservar, analizar, presentar</strong></p>
+<ul><li><p><em>Definición:</em> Identificar (qué evidencia importa, qué se secuestra, fotos y documentación del entorno); preservar (cadena de custodia, imágenes digitales, autenticación de la evidencia); analizar (palabras clave, software usado, actividad web, en coordinación con fiscal o juez); presentar (conclusiones con un dictamen objetivo y repetible).</p></li><li><p><em>Ejemplo:</em> Se fotografía el escritorio con la PC encendida antes de tocar nada.</p></li></ul>
+<p><strong>Fases del análisis forense (UOC)</strong></p>
+<ul><li><p><em>Definición:</em> Adquisición de datos, análisis e investigación, y redacción del informe. La adquisición es la más crítica: si se hace mal, todo lo posterior pierde validez.</p></li><li><p><em>Ejemplo:</em> Un disco clonado sobre un destino no formateado a bajo nivel contiene &quot;impurezas&quot; y el análisis no vale.</p></li></ul>
+<p><strong>Evidencia digital</strong></p>
+<ul><li><p><em>Definición:</em> Información almacenada o transmitida en forma digital que puede usarse como prueba; es frágil y fácil de alterar, por eso se preserva con imágenes y hashes.</p></li><li><p><em>Ejemplo:</em> Logs del firewall, correos, archivos borrados recuperados y el contenido de la RAM.</p></li></ul>
+<p><strong>Cadena de custodia</strong></p>
+<ul><li><p><em>Definición:</em> Registro documentado e ininterrumpido de quién tuvo la evidencia, cuándo, dónde y qué hizo con ella, desde el secuestro hasta el juicio; garantiza la continuidad del aseguramiento de la prueba.</p></li><li><p><em>Ejemplo:</em> Si un disco pasó una noche sin registro en un escritorio, la defensa puede impugnarlo.</p></li></ul>
+<p><strong>Imagen forense (clonación bit a bit)</strong></p>
+<ul><li><p><em>Definición:</em> Copia exacta, sector por sector (incluido el espacio libre y lo borrado), del dispositivo original, hecha desde un LiveCD o con bloqueador de escritura sobre un disco destino formateado a bajo nivel. Se trabaja siempre sobre la copia.</p></li><li><p><em>Ejemplo:</em> dd if=/dev/hda of=/dev/hdb conv=sync,noerror bs=512, o por red con dd y netcat.</p></li></ul>
+<p><strong>Verificación por hash de la evidencia</strong></p>
+<ul><li><p><em>Definición:</em> Cálculo del hash (MD5 y/o SHA-1) del original y de la copia para probar que son idénticos y que la evidencia no se alteró después.</p></li><li><p><em>Ejemplo:</em> sha1sum /dev/hda y sha1sum imagen.dd dan el mismo valor; si un perito ajeno repite el cálculo, también.</p></li></ul>
+<p><strong>¿Apagar o no el equipo? (datos volátiles)</strong></p>
+<ul><li><p><em>Definición:</em> Apagar preserva el disco pero pierde la memoria volátil: procesos en ejecución, usuarios conectados, conexiones de red. Por eso primero se obtienen los datos volátiles y la fecha y hora del sistema.</p></li><li><p><em>Ejemplo:</em> Un malware que vive solo en RAM desaparece si se desenchufa el equipo sin volcar la memoria.</p></li></ul>
+<p><strong>Análisis físico vs. lógico</strong></p>
+<ul><li><p><em>Definición:</em> El físico examina la información cruda que no interpreta el sistema operativo ni el de archivos; el lógico, la que sí interpreta (directorios, archivos vigentes y borrados, fechas, tamaños).</p></li><li><p><em>Ejemplo:</em> Buscar una cadena en todos los sectores del disco es físico; listar últimos archivos modificados es lógico.</p></li></ul>
+<p><strong>Allocated, deleted/reallocated y unallocated</strong></p>
+<ul><li><p><em>Definición:</em> Estados de los datos recuperados: allocated (inodo y nombre intactos, contenido íntegro), deleted/reallocated (borrados pero con inodo y nombre recuperables, contenido íntegro) y unallocated (sin inodo ni nombre, solo fragmentos).</p></li><li><p><em>Ejemplo:</em> Autopsy muestra en rojo un ejecutable borrado por el atacante que todavía se puede recuperar.</p></li></ul>
+<p><strong>Inodo</strong></p>
+<ul><li><p><em>Definición:</em> Estructura de los sistemas de archivos tipo Unix que guarda las características de un archivo (permisos, fechas, ubicación) pero no su nombre.</p></li><li><p><em>Ejemplo:</em> Con el número de inodo se recupera el contenido de un archivo cuyo nombre se perdió.</p></li></ul>
+<p><strong>Línea de tiempo (timeline) y sincronización NTP</strong></p>
+<ul><li><p><em>Definición:</em> Reconstrucción cronológica de las acciones en el sistema a partir de las marcas de tiempo de archivos y logs. Primero se valida la configuración horaria; sin relojes sincronizados por NTP es muy difícil correlacionar eventos.</p></li><li><p><em>Ejemplo:</em> La timeline muestra la creación de /dev/.lib a las 03:12, dos minutos después del acceso FTP anómalo.</p></li></ul>
+<p><strong>Herramientas forenses: The Sleuth Kit, Autopsy, EnCase, NIST CFTT</strong></p>
+<ul><li><p><em>Definición:</em> The Sleuth Kit es un conjunto libre de herramientas de análisis y Autopsy su interfaz gráfica (casos, imágenes, timelines, archivos borrados); EnCase es la alternativa propietaria. El proyecto CFTT del NIST certifica que las herramientas den resultados fiables.</p></li><li><p><em>Ejemplo:</em> En el caso de la UOC se montó la imagen en una máquina VMware en modo no persistente y se analizó con Autopsy.</p></li></ul>
+<p><strong>Rootkit (en forense)</strong></p>
+<ul><li><p><em>Definición:</em> Conjunto de herramientas que el intruso instala para mantener el acceso y ocultar su presencia (procesos, archivos, conexiones), a menudo reemplazando binarios del sistema.</p></li><li><p><em>Ejemplo:</em> En el caso práctico el atacante dejó un sniffer en Perl y un escáner automático (awu) para atacar otras máquinas de la subred.</p></li></ul>
+<p><strong>Informe ejecutivo vs. informe técnico</strong></p>
+<ul><li><p><em>Definición:</em> El ejecutivo está dirigido a personas sin conocimientos técnicos (qué pasó, impacto y recomendaciones); el técnico detalla el procedimiento, las herramientas y las evidencias de forma reproducible.</p></li><li><p><em>Ejemplo:</em> El directorio lee el ejecutivo para decidir si denuncia; el perito de la otra parte revisa el técnico.</p></li></ul>
+<p><strong>Perito informático</strong></p>
+<ul><li><p><em>Definición:</em> Especialista que realiza la pericia trabajando en equipo y coordinado con el operador judicial. Debe tener permisos, seguro, no &quot;ensuciar&quot; las pruebas ni cometer delitos durante el análisis.</p></li><li><p><em>Ejemplo:</em> Un perito que abre los correos personales del empleado sin orden judicial puede terminar demandado y anular la prueba.</p></li></ul>
+<p><strong>Requisitos del proceso forense: repetibilidad, confianza y auditabilidad</strong></p>
+<ul><li><p><em>Definición:</em> Si el caso puede terminar en un juzgado, los procedimientos deben poder repetirse con el mismo resultado, ser confiables y dejar registro auditable; si es solo interno, prima volver a funcionar.</p></li><li><p><em>Ejemplo:</em> Documentar cada comando ejecutado permite que otro perito reproduzca el análisis.</p></li></ul>
+<p><strong>Problemas habituales del análisis forense</strong></p>
+<ul><li><p><em>Definición:</em> Impurezas en el disco copia o confundir origen con destino, transportar datos personales sin cumplir la ley, determinar al autor y la relación de causalidad, complicaciones legales (violar derechos anula la investigación) y relojes no sincronizados.</p></li><li><p><em>Ejemplo:</em> Etiquetar origen y destino y usar un bloqueador de escritura evita borrar la evidencia por error.</p></li></ul>
+<p><strong>Denuncia a la policía judicial</strong></p>
+<ul><li><p><em>Definición:</em> Pasos: recepción de la denuncia con descripción de los hechos e indicios, inspección ocular (clonación y precinto de los componentes en depósito judicial), informe complementario poco técnico para el juzgado y continuación de la investigación. Existen grupos especializados (por ejemplo, el de delitos telemáticos de la Guardia Civil).</p></li><li><p><em>Ejemplo:</em> La empresa aporta un USB con los logs del ataque al hacer la denuncia.</p></li></ul>
+<p><strong>Derechos fundamentales en la investigación</strong></p>
+<ul><li><p><em>Definición:</em> Secreto de las comunicaciones, intimidad, honor y propia imagen, y protección de datos. El análisis debe buscar evidencias en datos no personales; las carpetas personales y el correo solo se acceden con orden judicial.</p></li><li><p><em>Ejemplo:</em> Interceptar el mail de un empleado con un sniffer sin autorización puede ser delito contra la intimidad.</p></li></ul>
+<p><strong>LOPD (Ley Orgánica 15/1999 de Protección de Datos, España) y niveles de seguridad</strong></p>
+<ul><li><p><em>Definición:</em> Ley que controla quién tiene datos personales, para qué los usa y a quién los cede, con derechos de acceso, rectificación y cancelación. Su reglamento (RD 1720/2007) fija tres niveles acumulativos: básico (todo dato personal), medio (infracciones, Hacienda, finanzas, solvencia) y alto (ideología, religión, origen racial, salud, vida sexual, fines policiales, violencia de género). Exige un registro de incidencias.</p></li><li><p><em>Ejemplo:</em> Una clínica debe aplicar nivel alto porque guarda datos de salud.</p></li></ul>
+<p><strong>LSSI-CE y Ley de conservación de datos (España)</strong></p>
+<ul><li><p><em>Definición:</em> La LSSI-CE regula los servicios de Internet y el comercio electrónico: obliga a identificar a la empresa en su web y prohíbe el spam. La ley de conservación obliga a los operadores a guardar los datos de tráfico (no el contenido) normalmente 12 meses (entre 6 meses y 2 años) para trazar comunicaciones en investigaciones.</p></li><li><p><em>Ejemplo:</em> Con orden judicial, el ISP informa qué cliente tenía cierta IP en una fecha.</p></li></ul>
+<p><strong>Delitos del Código Penal español vinculados a la informática</strong></p>
+<ul><li><p><em>Definición:</em> Delitos contra la intimidad (art. 197, apoderarse de mails o interceptar comunicaciones), estafa informática (art. 248.2), daños a datos y programas (art. 264.2), uso ilegal de terminales (art. 256), piratería o propiedad intelectual (art. 270), delitos contra el honor (calumnias e injurias), falsedades documentales y corrupción de menores.</p></li><li><p><em>Ejemplo:</em> Borrar a propósito la base de datos de un exempleador encuadra en daños informáticos.</p></li></ul>
+</body>
+</html>
